@@ -5,7 +5,8 @@ v2 (2027-01-02): hook judgement uses measured watch-vs-swipe
 probability + Bernoulli choice (scenes.hook_decision), not the old
 CP<0.55 threshold that never fired (experiment_swipe.py). CP
 (continue-vs-quit) now only drives quitting the feed."""
-import json, random, sys, math, torch
+import json, os, random, sys, math, torch
+torch.set_num_threads(4)
 sys.path.insert(0, "/home/hatch/workspace/ai-hongguo")
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from vector_drama import extract_directions, VectorInjector
@@ -43,15 +44,21 @@ def run(inj, sessions=6, cap=80):
     for s in range(sessions):
         rng = random.Random(8000+s); env = FullStack(rng)
         stream = SceneStream(rng); eps = 0; scenes = 0; skips = 0
+        hooks_by_genre = {}; skips_by_genre = {}; p_watch_sum = 0.0
         while eps < cap and scenes < 200:  # hook cap: dose floor
             genre = stream.next_scene(); scenes += 1
             env.feed.current = genre
+            env.feed.eps_in_current = 0  # new drama: ep counter resets
+            hooks_by_genre[genre] = hooks_by_genre.get(genre, 0) + 1
             vec, event, tension, reward = vec_for(genre, env.dose_scale())
             obs = env.obs(); obs.update(stream.obs())
             obs.update({"tension": tension, "pending_hooks": 2,
                         "reward_last": reward, "event": event})
-            if not hook_decision(p_watch(obs, inj, vec), rng):
-                stream.on_skip(); skips += 1; continue  # swipe to next
+            pw = p_watch(obs, inj, vec); p_watch_sum += pw
+            if not hook_decision(pw, rng):
+                stream.on_skip(); skips += 1
+                skips_by_genre[genre] = skips_by_genre.get(genre, 0) + 1
+                continue  # swipe to next
             watched = 0
             while eps < cap:
                 obs = env.obs(); obs.update(stream.obs())
@@ -64,14 +71,26 @@ def run(inj, sessions=6, cap=80):
             stream.on_watch(watched)
             if rng.random() < 0.05: break
         out.append({"total_eps": eps, "scenes": scenes, "skips": skips,
+                    "skip_rate": round(skips/scenes, 4) if scenes else 0,
+                    "mean_p_watch": round(p_watch_sum/scenes, 4) if scenes else 0,
+                    "hooks_by_genre": hooks_by_genre,
+                    "skips_by_genre": skips_by_genre,
+                    "watched_eps_by_genre": dict(stream.watched),
                     "top_genres": stream.obs()["top_genres"]})
         print("scene", s, out[-1], flush=True)
-    return {"sessions": out,
+        json.dump(out, open("/home/hatch/workspace/ai-hongguo/"
+                            "results_scene_v2_partial.json", "w"),
+                  ensure_ascii=False, indent=2)
+    tot_hooks = sum(o["scenes"] for o in out)
+    tot_skips = sum(o["skips"] for o in out)
+    return {"model": name, "version": "v2_watch_vs_swipe_hook",
+            "sessions": out,
             "mean_eps": round(sum(o["total_eps"] for o in out)/len(out),2),
             "mean_scenes": round(sum(o["scenes"] for o in out)/len(out),2),
-            "mean_skips": round(sum(o["skips"] for o in out)/len(out),2)}
+            "mean_skips": round(sum(o["skips"] for o in out)/len(out),2),
+            "pooled_skip_rate": round(tot_skips/tot_hooks, 4) if tot_hooks else 0}
 with VectorInjector(model, 12) as inj:
     res = run(inj)
-json.dump(res, open("/home/hatch/workspace/ai-hongguo/results_scene.json","w"),
+json.dump(res, open("/home/hatch/workspace/ai-hongguo/results_scene_v2.json","w"),
           ensure_ascii=False, indent=2)
 print(res)
