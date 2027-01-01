@@ -422,3 +422,44 @@ ARMS 扩到全部场景题材、各给真实权重，再测跳过显形。
 队列更新："奖励主导线索帧复测"完成划掉；保真度 A/B 重跑
 须先统一回访框架（现 RETURN_P 来自空闲框架，与 run_day 的
 连刷框架不一致，混用会重蹈假设回访率覆辙），排在 arm 扩容后。
+
+## 题材 arm 扩容 + 跳过为何不显形（2027-01-02，0.5B，10 配对快照）
+上一轮审计缺口落地：recommender.ARMS 从 5 个扩到全部 10 个
+feed.GENRES 题材（新增 revenge/romance/war/mystery/comedy，
+各给真实张力/奖励配比，alpha 与 fidelity.GENRE_ALPHA 一致、
+experiment_arms.py 启动时断言两表对齐）。同 10 个状态快照配对
+测每题材 CP（连刷 3 小时框架）：无剂量（只有状态文字）/
+半剂量 / 全剂量（场景实验口径）。
+全剂量 CP：reversal 0.977 / comedy 0.921 / identity 0.893 /
+revenge 0.875 / rebirth 0.871 / betrayal 0.823 / war 0.820 /
+quiet 0.819 / mystery 0.800 / romance 0.711。
+三点结论（小样本，配对一致性强）：
+1. 旧塌陷误差很大：5 个缺失题材此前全按 reversal 计，CP 被
+   高估 romance +0.266、mystery +0.177、war +0.157、
+   revenge +0.103、comedy +0.056。此前场景/信息流/保真实验
+   里这些题材的黏性系统性虚高，扩容后才算真实分化。
+2. alpha 排序不等于 CP 排序（Spearman 0.41）：comedy
+   alpha 只有 5 却排第二，quiet alpha 2 与 betrayal
+   alpha 12 打平（0.819 vs 0.823）。剂量-反应非单调且因
+   配比而异：张力型（betrayal/identity/mystery）半剂量
+   CP 全部低于无剂量（10/10 配对，张力成本先显形），
+   全剂量才反超；奖励型（romance/comedy）半剂量见顶
+   （0.937），全剂量反而跌（romance 跌到 0.711、低于
+   无剂量 0.742，10/10 配对）。每个题材有自己的剂量
+   最优点，GENRE_ALPHA 是剂量输入、不是黏性先验——
+   推荐 bandit 逐 arm 实学不可省，按 alpha 排队列会排错。
+3. 跳过仍不显形，且问题不在剂量分化：全剂量 100 个
+   题材×快照组合里 CP<0.55 触发 0 次（最低 romance
+   均值 0.711）；半剂量触发的 12 次全在张力型强题材
+   （betrayal 8、identity 4），弱题材 quiet/comedy
+   从不触发。用"继续刷 vs 退出信息流"的 CP 当"看这部
+   vs 上滑换一部"的钩子判断，量错了决策：真人上滑的
+   对照项是下一部，不是退出。比较规则（CP 低于池均值
+   0.851 就跳）会把 romance/quiet/mystery/betrayal
+   10/10 全跳，同样未经实测、不采用。下一轮直接测
+   二元"看这部 vs 上滑"概率，跳过率由实测出、不再
+   从退出 CP 派生。原始数据 results_arms.json。
+队列更新："题材 arm 扩容"完成划掉；"跳过行为显形"改口径
+为 watch-vs-swipe 二元实测，排下一轮；保真度 A/B 重跑仍须
+先统一回访框架，且注意 fidelity.dose_multiplier 与 ARMS
+alpha 会把题材强度乘两次（alpha×alpha/12），重跑前先修。
