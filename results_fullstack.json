@@ -1,0 +1,78 @@
+{
+  "friction": {
+    "sessions": [
+      {
+        "total_eps": 12,
+        "switches": 0
+      },
+      {
+        "total_eps": 0,
+        "switches": 0
+      },
+      {
+        "total_eps": 57,
+        "switches": 0
+      },
+      {
+        "total_eps": 4,
+        "switches": 0
+      },
+      {
+        "total_eps": 4,
+        "switches": 0
+      },
+      {
+        "total_eps": 16,
+        "switches": 0
+      },
+      {
+        "total_eps": 11,
+        "switches": 0
+      },
+      {
+        "total_eps": 39,
+        "switches": 0
+      }
+    ],
+    "mean_eps": 17.88,
+    "mean_switches": 0.0
+  },
+  "fullstack": {
+    "sessions": [
+      {
+        "total_eps": 80,
+        "switches": 36
+      },
+      {
+        "total_eps": 55,
+        "switches": 24
+      },
+      {
+        "total_eps": 66,
+        "switches": 30
+      },
+      {
+        "total_eps": 80,
+        "switches": 39
+      },
+      {
+        "total_eps": 80,
+        "switches": 37
+      },
+      {
+        "total_eps": 41,
+        "switches": 15
+      },
+      {
+        "total_eps": 27,
+        "switches": 9
+      },
+      {
+        "total_eps": 51,
+        "switches": 18
+      }
+    ],
+    "mean_eps": 60.0,
+    "mean_switches": 26.0
+  }
+}
