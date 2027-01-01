@@ -1,0 +1,67 @@
+{
+  "sessions": [
+    {
+      "total_eps": 80,
+      "scenes": 27,
+      "skips": 0,
+      "top_genres": [
+        "romance",
+        "comedy",
+        "mystery"
+      ]
+    },
+    {
+      "total_eps": 17,
+      "scenes": 5,
+      "skips": 0,
+      "top_genres": [
+        "war",
+        "mystery",
+        "comedy"
+      ]
+    },
+    {
+      "total_eps": 35,
+      "scenes": 14,
+      "skips": 0,
+      "top_genres": [
+        "quiet",
+        "identity",
+        "war"
+      ]
+    },
+    {
+      "total_eps": 55,
+      "scenes": 12,
+      "skips": 0,
+      "top_genres": [
+        "romance",
+        "rebirth",
+        "comedy"
+      ]
+    },
+    {
+      "total_eps": 80,
+      "scenes": 20,
+      "skips": 0,
+      "top_genres": [
+        "revenge",
+        "rebirth",
+        "quiet"
+      ]
+    },
+    {
+      "total_eps": 39,
+      "scenes": 14,
+      "skips": 0,
+      "top_genres": [
+        "identity",
+        "betrayal",
+        "war"
+      ]
+    }
+  ],
+  "mean_eps": 51.0,
+  "mean_scenes": 15.33,
+  "mean_skips": 0.0
+}
