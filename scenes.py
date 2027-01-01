@@ -8,6 +8,21 @@ by predicted interest with novelty exploration mixed in.
 import random
 from feed import GENRES
 
+
+def hook_decision(p_watch, rng):
+    """3s hook judgement: watch this drama or swipe to the next.
+
+    p_watch MUST come from a watch-vs-swipe measurement
+    (experiment_swipe.py), never from continue-vs-quit CP: the two
+    decisions rank genres differently (Spearman 0.32; quiet CP 0.82
+    but p_watch 0.24, comedy CP 0.92 but p_watch 0.66), and deriving
+    skip from CP<0.55 fired 0/100. Choice is Bernoulli(p_watch) --
+    humans do not apply a threshold, and a threshold rule on a
+    probability that rarely crosses it deletes the behaviour.
+    Returns True = watch, False = swipe/skip.
+    """
+    return rng.random() < p_watch
+
 class SceneStream:
     def __init__(self, rng):
         self.rng = rng
