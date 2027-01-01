@@ -1,0 +1,242 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "version": "v2_watch_vs_swipe_hook",
+  "sessions": [
+    {
+      "total_eps": 30,
+      "scenes": 14,
+      "skips": 8,
+      "skip_rate": 0.5714,
+      "mean_p_watch": 0.6345,
+      "hooks_by_genre": {
+        "comedy": 2,
+        "war": 1,
+        "romance": 1,
+        "mystery": 4,
+        "revenge": 2,
+        "quiet": 3,
+        "reversal": 1
+      },
+      "skips_by_genre": {
+        "war": 1,
+        "mystery": 3,
+        "quiet": 3,
+        "comedy": 1
+      },
+      "watched_eps_by_genre": {
+        "reversal": 10,
+        "betrayal": 0,
+        "identity": 0,
+        "rebirth": 0,
+        "quiet": 0,
+        "revenge": 4,
+        "romance": 6,
+        "war": 0,
+        "mystery": 5,
+        "comedy": 5
+      },
+      "top_genres": [
+        "reversal",
+        "romance",
+        "revenge"
+      ]
+    },
+    {
+      "total_eps": 15,
+      "scenes": 5,
+      "skips": 1,
+      "skip_rate": 0.2,
+      "mean_p_watch": 0.7679,
+      "hooks_by_genre": {
+        "war": 2,
+        "mystery": 2,
+        "comedy": 1
+      },
+      "skips_by_genre": {
+        "mystery": 1
+      },
+      "watched_eps_by_genre": {
+        "reversal": 0,
+        "betrayal": 0,
+        "identity": 0,
+        "rebirth": 0,
+        "quiet": 0,
+        "revenge": 0,
+        "romance": 0,
+        "war": 6,
+        "mystery": 4,
+        "comedy": 5
+      },
+      "top_genres": [
+        "war",
+        "comedy",
+        "reversal"
+      ]
+    },
+    {
+      "total_eps": 66,
+      "scenes": 30,
+      "skips": 7,
+      "skip_rate": 0.2333,
+      "mean_p_watch": 0.7516,
+      "hooks_by_genre": {
+        "reversal": 10,
+        "mystery": 2,
+        "quiet": 2,
+        "identity": 5,
+        "rebirth": 6,
+        "romance": 1,
+        "comedy": 2,
+        "war": 2
+      },
+      "skips_by_genre": {
+        "mystery": 2,
+        "quiet": 1,
+        "identity": 1,
+        "reversal": 1,
+        "rebirth": 1,
+        "war": 1
+      },
+      "watched_eps_by_genre": {
+        "reversal": 19,
+        "betrayal": 0,
+        "identity": 10,
+        "rebirth": 19,
+        "quiet": 7,
+        "revenge": 0,
+        "romance": 0,
+        "war": 5,
+        "mystery": 0,
+        "comedy": 6
+      },
+      "top_genres": [
+        "reversal",
+        "rebirth",
+        "comedy"
+      ]
+    },
+    {
+      "total_eps": 12,
+      "scenes": 4,
+      "skips": 1,
+      "skip_rate": 0.25,
+      "mean_p_watch": 0.6874,
+      "hooks_by_genre": {
+        "mystery": 1,
+        "romance": 1,
+        "rebirth": 1,
+        "comedy": 1
+      },
+      "skips_by_genre": {
+        "mystery": 1
+      },
+      "watched_eps_by_genre": {
+        "reversal": 0,
+        "betrayal": 0,
+        "identity": 0,
+        "rebirth": 1,
+        "quiet": 0,
+        "revenge": 0,
+        "romance": 5,
+        "war": 0,
+        "mystery": 0,
+        "comedy": 6
+      },
+      "top_genres": [
+        "romance",
+        "comedy",
+        "rebirth"
+      ]
+    },
+    {
+      "total_eps": 69,
+      "scenes": 30,
+      "skips": 9,
+      "skip_rate": 0.3,
+      "mean_p_watch": 0.7374,
+      "hooks_by_genre": {
+        "comedy": 2,
+        "quiet": 3,
+        "revenge": 15,
+        "rebirth": 2,
+        "romance": 3,
+        "identity": 2,
+        "reversal": 1,
+        "war": 1,
+        "mystery": 1
+      },
+      "skips_by_genre": {
+        "comedy": 1,
+        "quiet": 2,
+        "rebirth": 1,
+        "romance": 2,
+        "revenge": 3
+      },
+      "watched_eps_by_genre": {
+        "reversal": 2,
+        "betrayal": 0,
+        "identity": 7,
+        "rebirth": 3,
+        "quiet": 8,
+        "revenge": 34,
+        "romance": 3,
+        "war": 3,
+        "mystery": 5,
+        "comedy": 4
+      },
+      "top_genres": [
+        "revenge",
+        "identity",
+        "mystery"
+      ]
+    },
+    {
+      "total_eps": 53,
+      "scenes": 22,
+      "skips": 8,
+      "skip_rate": 0.3636,
+      "mean_p_watch": 0.7471,
+      "hooks_by_genre": {
+        "identity": 3,
+        "betrayal": 8,
+        "comedy": 2,
+        "reversal": 1,
+        "rebirth": 2,
+        "quiet": 1,
+        "revenge": 2,
+        "romance": 2,
+        "mystery": 1
+      },
+      "skips_by_genre": {
+        "identity": 1,
+        "comedy": 1,
+        "reversal": 1,
+        "quiet": 1,
+        "romance": 2,
+        "rebirth": 1,
+        "betrayal": 1
+      },
+      "watched_eps_by_genre": {
+        "reversal": 0,
+        "betrayal": 21,
+        "identity": 8,
+        "rebirth": 3,
+        "quiet": 0,
+        "revenge": 12,
+        "romance": 0,
+        "war": 0,
+        "mystery": 4,
+        "comedy": 5
+      },
+      "top_genres": [
+        "betrayal",
+        "revenge",
+        "mystery"
+      ]
+    }
+  ],
+  "mean_eps": 40.83,
+  "mean_scenes": 17.5,
+  "mean_skips": 5.67,
+  "pooled_skip_rate": 0.3238
+}
