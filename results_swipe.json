@@ -1,0 +1,684 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "trials": 10,
+  "frame": "watch_vs_swipe_hook_3s",
+  "pooled_p_watch": {
+    "unknown_nodose": 0.1072,
+    "unknown_full": 0.7266,
+    "promised_full": 0.7806
+  },
+  "summary": {
+    "reversal": {
+      "alpha": 12,
+      "p_watch": {
+        "unknown_nodose": 0.1087,
+        "unknown_full": 0.8063,
+        "promised_full": 0.8679
+      },
+      "skip_rate_unknown_full": 0.1937,
+      "cp_continue_vs_quit_full": 0.977,
+      "trials": 10
+    },
+    "betrayal": {
+      "alpha": 12,
+      "p_watch": {
+        "unknown_nodose": 0.1017,
+        "unknown_full": 0.8175,
+        "promised_full": 0.8647
+      },
+      "skip_rate_unknown_full": 0.1825,
+      "cp_continue_vs_quit_full": 0.8231,
+      "trials": 10
+    },
+    "identity": {
+      "alpha": 10,
+      "p_watch": {
+        "unknown_nodose": 0.1228,
+        "unknown_full": 0.8443,
+        "promised_full": 0.8732
+      },
+      "skip_rate_unknown_full": 0.1557,
+      "cp_continue_vs_quit_full": 0.8929,
+      "trials": 10
+    },
+    "rebirth": {
+      "alpha": 8,
+      "p_watch": {
+        "unknown_nodose": 0.1174,
+        "unknown_full": 0.7148,
+        "promised_full": 0.7983
+      },
+      "skip_rate_unknown_full": 0.2852,
+      "cp_continue_vs_quit_full": 0.8713,
+      "trials": 10
+    },
+    "quiet": {
+      "alpha": 2,
+      "p_watch": {
+        "unknown_nodose": 0.1005,
+        "unknown_full": 0.2352,
+        "promised_full": 0.2622
+      },
+      "skip_rate_unknown_full": 0.7648,
+      "cp_continue_vs_quit_full": 0.8191,
+      "trials": 10
+    },
+    "revenge": {
+      "alpha": 11,
+      "p_watch": {
+        "unknown_nodose": 0.1099,
+        "unknown_full": 0.8862,
+        "promised_full": 0.9143
+      },
+      "skip_rate_unknown_full": 0.1138,
+      "cp_continue_vs_quit_full": 0.8745,
+      "trials": 10
+    },
+    "romance": {
+      "alpha": 6,
+      "p_watch": {
+        "unknown_nodose": 0.1061,
+        "unknown_full": 0.7284,
+        "promised_full": 0.7973
+      },
+      "skip_rate_unknown_full": 0.2716,
+      "cp_continue_vs_quit_full": 0.7109,
+      "trials": 10
+    },
+    "war": {
+      "alpha": 7,
+      "p_watch": {
+        "unknown_nodose": 0.1061,
+        "unknown_full": 0.7922,
+        "promised_full": 0.8438
+      },
+      "skip_rate_unknown_full": 0.2078,
+      "cp_continue_vs_quit_full": 0.8198,
+      "trials": 10
+    },
+    "mystery": {
+      "alpha": 9,
+      "p_watch": {
+        "unknown_nodose": 0.1044,
+        "unknown_full": 0.7824,
+        "promised_full": 0.8464
+      },
+      "skip_rate_unknown_full": 0.2176,
+      "cp_continue_vs_quit_full": 0.7998,
+      "trials": 10
+    },
+    "comedy": {
+      "alpha": 5,
+      "p_watch": {
+        "unknown_nodose": 0.0946,
+        "unknown_full": 0.6583,
+        "promised_full": 0.7375
+      },
+      "skip_rate_unknown_full": 0.3417,
+      "cp_continue_vs_quit_full": 0.9206,
+      "trials": 10
+    }
+  },
+  "rows": [
+    {
+      "trial": 0,
+      "dose_scale": 1.623,
+      "genres": {
+        "reversal": {
+          "unknown_nodose": 0.1048,
+          "unknown_full": 0.7945,
+          "promised_full": 0.8593
+        },
+        "betrayal": {
+          "unknown_nodose": 0.1013,
+          "unknown_full": 0.8208,
+          "promised_full": 0.8659
+        },
+        "identity": {
+          "unknown_nodose": 0.1228,
+          "unknown_full": 0.8517,
+          "promised_full": 0.8733
+        },
+        "rebirth": {
+          "unknown_nodose": 0.115,
+          "unknown_full": 0.7014,
+          "promised_full": 0.7895
+        },
+        "quiet": {
+          "unknown_nodose": 0.0952,
+          "unknown_full": 0.2285,
+          "promised_full": 0.27
+        },
+        "revenge": {
+          "unknown_nodose": 0.1133,
+          "unknown_full": 0.8829,
+          "promised_full": 0.9119
+        },
+        "romance": {
+          "unknown_nodose": 0.1069,
+          "unknown_full": 0.6988,
+          "promised_full": 0.7787
+        },
+        "war": {
+          "unknown_nodose": 0.1038,
+          "unknown_full": 0.7662,
+          "promised_full": 0.8408
+        },
+        "mystery": {
+          "unknown_nodose": 0.1027,
+          "unknown_full": 0.7711,
+          "promised_full": 0.8488
+        },
+        "comedy": {
+          "unknown_nodose": 0.0958,
+          "unknown_full": 0.6643,
+          "promised_full": 0.738
+        }
+      }
+    },
+    {
+      "trial": 1,
+      "dose_scale": 1.536,
+      "genres": {
+        "reversal": {
+          "unknown_nodose": 0.1049,
+          "unknown_full": 0.816,
+          "promised_full": 0.8828
+        },
+        "betrayal": {
+          "unknown_nodose": 0.0994,
+          "unknown_full": 0.817,
+          "promised_full": 0.8714
+        },
+        "identity": {
+          "unknown_nodose": 0.121,
+          "unknown_full": 0.8398,
+          "promised_full": 0.8647
+        },
+        "rebirth": {
+          "unknown_nodose": 0.1112,
+          "unknown_full": 0.6715,
+          "promised_full": 0.7491
+        },
+        "quiet": {
+          "unknown_nodose": 0.1004,
+          "unknown_full": 0.2274,
+          "promised_full": 0.2469
+        },
+        "revenge": {
+          "unknown_nodose": 0.1065,
+          "unknown_full": 0.8889,
+          "promised_full": 0.9187
+        },
+        "romance": {
+          "unknown_nodose": 0.1019,
+          "unknown_full": 0.7019,
+          "promised_full": 0.771
+        },
+        "war": {
+          "unknown_nodose": 0.1021,
+          "unknown_full": 0.7653,
+          "promised_full": 0.819
+        },
+        "mystery": {
+          "unknown_nodose": 0.0966,
+          "unknown_full": 0.7678,
+          "promised_full": 0.8478
+        },
+        "comedy": {
+          "unknown_nodose": 0.0929,
+          "unknown_full": 0.6134,
+          "promised_full": 0.7
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "dose_scale": 1.553,
+      "genres": {
+        "reversal": {
+          "unknown_nodose": 0.1113,
+          "unknown_full": 0.8268,
+          "promised_full": 0.886
+        },
+        "betrayal": {
+          "unknown_nodose": 0.1028,
+          "unknown_full": 0.8071,
+          "promised_full": 0.8578
+        },
+        "identity": {
+          "unknown_nodose": 0.113,
+          "unknown_full": 0.8416,
+          "promised_full": 0.8643
+        },
+        "rebirth": {
+          "unknown_nodose": 0.1104,
+          "unknown_full": 0.6941,
+          "promised_full": 0.7826
+        },
+        "quiet": {
+          "unknown_nodose": 0.1018,
+          "unknown_full": 0.2362,
+          "promised_full": 0.2635
+        },
+        "revenge": {
+          "unknown_nodose": 0.1101,
+          "unknown_full": 0.8889,
+          "promised_full": 0.9165
+        },
+        "romance": {
+          "unknown_nodose": 0.1007,
+          "unknown_full": 0.7151,
+          "promised_full": 0.791
+        },
+        "war": {
+          "unknown_nodose": 0.1051,
+          "unknown_full": 0.7717,
+          "promised_full": 0.8339
+        },
+        "mystery": {
+          "unknown_nodose": 0.1006,
+          "unknown_full": 0.7663,
+          "promised_full": 0.8428
+        },
+        "comedy": {
+          "unknown_nodose": 0.0874,
+          "unknown_full": 0.6086,
+          "promised_full": 0.717
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "dose_scale": 1.58,
+      "genres": {
+        "reversal": {
+          "unknown_nodose": 0.1265,
+          "unknown_full": 0.832,
+          "promised_full": 0.8759
+        },
+        "betrayal": {
+          "unknown_nodose": 0.1126,
+          "unknown_full": 0.8173,
+          "promised_full": 0.8459
+        },
+        "identity": {
+          "unknown_nodose": 0.1252,
+          "unknown_full": 0.8373,
+          "promised_full": 0.8756
+        },
+        "rebirth": {
+          "unknown_nodose": 0.1348,
+          "unknown_full": 0.7395,
+          "promised_full": 0.8344
+        },
+        "quiet": {
+          "unknown_nodose": 0.1088,
+          "unknown_full": 0.2555,
+          "promised_full": 0.2721
+        },
+        "revenge": {
+          "unknown_nodose": 0.118,
+          "unknown_full": 0.8927,
+          "promised_full": 0.9103
+        },
+        "romance": {
+          "unknown_nodose": 0.1185,
+          "unknown_full": 0.7951,
+          "promised_full": 0.8578
+        },
+        "war": {
+          "unknown_nodose": 0.1187,
+          "unknown_full": 0.8358,
+          "promised_full": 0.8662
+        },
+        "mystery": {
+          "unknown_nodose": 0.1255,
+          "unknown_full": 0.8009,
+          "promised_full": 0.831
+        },
+        "comedy": {
+          "unknown_nodose": 0.1035,
+          "unknown_full": 0.7068,
+          "promised_full": 0.776
+        }
+      }
+    },
+    {
+      "trial": 4,
+      "dose_scale": 1.692,
+      "genres": {
+        "reversal": {
+          "unknown_nodose": 0.094,
+          "unknown_full": 0.762,
+          "promised_full": 0.8285
+        },
+        "betrayal": {
+          "unknown_nodose": 0.091,
+          "unknown_full": 0.8245,
+          "promised_full": 0.8767
+        },
+        "identity": {
+          "unknown_nodose": 0.1149,
+          "unknown_full": 0.8564,
+          "promised_full": 0.8942
+        },
+        "rebirth": {
+          "unknown_nodose": 0.1142,
+          "unknown_full": 0.7133,
+          "promised_full": 0.7922
+        },
+        "quiet": {
+          "unknown_nodose": 0.0934,
+          "unknown_full": 0.2307,
+          "promised_full": 0.2714
+        },
+        "revenge": {
+          "unknown_nodose": 0.0983,
+          "unknown_full": 0.8784,
+          "promised_full": 0.9109
+        },
+        "romance": {
+          "unknown_nodose": 0.102,
+          "unknown_full": 0.6609,
+          "promised_full": 0.7291
+        },
+        "war": {
+          "unknown_nodose": 0.1028,
+          "unknown_full": 0.8002,
+          "promised_full": 0.8328
+        },
+        "mystery": {
+          "unknown_nodose": 0.0943,
+          "unknown_full": 0.8062,
+          "promised_full": 0.8592
+        },
+        "comedy": {
+          "unknown_nodose": 0.0912,
+          "unknown_full": 0.682,
+          "promised_full": 0.7436
+        }
+      }
+    },
+    {
+      "trial": 5,
+      "dose_scale": 1.692,
+      "genres": {
+        "reversal": {
+          "unknown_nodose": 0.1086,
+          "unknown_full": 0.7623,
+          "promised_full": 0.836
+        },
+        "betrayal": {
+          "unknown_nodose": 0.1065,
+          "unknown_full": 0.8327,
+          "promised_full": 0.8698
+        },
+        "identity": {
+          "unknown_nodose": 0.1306,
+          "unknown_full": 0.871,
+          "promised_full": 0.8857
+        },
+        "rebirth": {
+          "unknown_nodose": 0.1212,
+          "unknown_full": 0.7699,
+          "promised_full": 0.8428
+        },
+        "quiet": {
+          "unknown_nodose": 0.1023,
+          "unknown_full": 0.2461,
+          "promised_full": 0.2757
+        },
+        "revenge": {
+          "unknown_nodose": 0.1158,
+          "unknown_full": 0.8777,
+          "promised_full": 0.9078
+        },
+        "romance": {
+          "unknown_nodose": 0.1102,
+          "unknown_full": 0.7338,
+          "promised_full": 0.8035
+        },
+        "war": {
+          "unknown_nodose": 0.106,
+          "unknown_full": 0.8116,
+          "promised_full": 0.869
+        },
+        "mystery": {
+          "unknown_nodose": 0.1054,
+          "unknown_full": 0.788,
+          "promised_full": 0.8573
+        },
+        "comedy": {
+          "unknown_nodose": 0.0986,
+          "unknown_full": 0.7127,
+          "promised_full": 0.7825
+        }
+      }
+    },
+    {
+      "trial": 6,
+      "dose_scale": 1.553,
+      "genres": {
+        "reversal": {
+          "unknown_nodose": 0.1179,
+          "unknown_full": 0.82,
+          "promised_full": 0.8832
+        },
+        "betrayal": {
+          "unknown_nodose": 0.1122,
+          "unknown_full": 0.8118,
+          "promised_full": 0.8621
+        },
+        "identity": {
+          "unknown_nodose": 0.1387,
+          "unknown_full": 0.8315,
+          "promised_full": 0.8537
+        },
+        "rebirth": {
+          "unknown_nodose": 0.1257,
+          "unknown_full": 0.7329,
+          "promised_full": 0.8084
+        },
+        "quiet": {
+          "unknown_nodose": 0.1015,
+          "unknown_full": 0.2275,
+          "promised_full": 0.2674
+        },
+        "revenge": {
+          "unknown_nodose": 0.1228,
+          "unknown_full": 0.8882,
+          "promised_full": 0.9169
+        },
+        "romance": {
+          "unknown_nodose": 0.1121,
+          "unknown_full": 0.7831,
+          "promised_full": 0.8444
+        },
+        "war": {
+          "unknown_nodose": 0.112,
+          "unknown_full": 0.7984,
+          "promised_full": 0.8529
+        },
+        "mystery": {
+          "unknown_nodose": 0.1123,
+          "unknown_full": 0.7627,
+          "promised_full": 0.8442
+        },
+        "comedy": {
+          "unknown_nodose": 0.1019,
+          "unknown_full": 0.6701,
+          "promised_full": 0.7528
+        }
+      }
+    },
+    {
+      "trial": 7,
+      "dose_scale": 1.64,
+      "genres": {
+        "reversal": {
+          "unknown_nodose": 0.111,
+          "unknown_full": 0.7764,
+          "promised_full": 0.8506
+        },
+        "betrayal": {
+          "unknown_nodose": 0.1063,
+          "unknown_full": 0.8186,
+          "promised_full": 0.8632
+        },
+        "identity": {
+          "unknown_nodose": 0.1325,
+          "unknown_full": 0.8524,
+          "promised_full": 0.8723
+        },
+        "rebirth": {
+          "unknown_nodose": 0.1228,
+          "unknown_full": 0.6888,
+          "promised_full": 0.7864
+        },
+        "quiet": {
+          "unknown_nodose": 0.1026,
+          "unknown_full": 0.2443,
+          "promised_full": 0.2765
+        },
+        "revenge": {
+          "unknown_nodose": 0.1156,
+          "unknown_full": 0.8847,
+          "promised_full": 0.9119
+        },
+        "romance": {
+          "unknown_nodose": 0.1098,
+          "unknown_full": 0.7248,
+          "promised_full": 0.7975
+        },
+        "war": {
+          "unknown_nodose": 0.1085,
+          "unknown_full": 0.7706,
+          "promised_full": 0.8399
+        },
+        "mystery": {
+          "unknown_nodose": 0.1088,
+          "unknown_full": 0.7642,
+          "promised_full": 0.8463
+        },
+        "comedy": {
+          "unknown_nodose": 0.1003,
+          "unknown_full": 0.697,
+          "promised_full": 0.7719
+        }
+      }
+    },
+    {
+      "trial": 8,
+      "dose_scale": 1.473,
+      "genres": {
+        "reversal": {
+          "unknown_nodose": 0.1026,
+          "unknown_full": 0.8539,
+          "promised_full": 0.8968
+        },
+        "betrayal": {
+          "unknown_nodose": 0.0895,
+          "unknown_full": 0.8106,
+          "promised_full": 0.8548
+        },
+        "identity": {
+          "unknown_nodose": 0.1061,
+          "unknown_full": 0.8198,
+          "promised_full": 0.8644
+        },
+        "rebirth": {
+          "unknown_nodose": 0.0985,
+          "unknown_full": 0.7067,
+          "promised_full": 0.802
+        },
+        "quiet": {
+          "unknown_nodose": 0.1008,
+          "unknown_full": 0.2277,
+          "promised_full": 0.2235
+        },
+        "revenge": {
+          "unknown_nodose": 0.0954,
+          "unknown_full": 0.892,
+          "promised_full": 0.9176
+        },
+        "romance": {
+          "unknown_nodose": 0.088,
+          "unknown_full": 0.73,
+          "promised_full": 0.8094
+        },
+        "war": {
+          "unknown_nodose": 0.0918,
+          "unknown_full": 0.8016,
+          "promised_full": 0.8483
+        },
+        "mystery": {
+          "unknown_nodose": 0.1011,
+          "unknown_full": 0.8048,
+          "promised_full": 0.8399
+        },
+        "comedy": {
+          "unknown_nodose": 0.0762,
+          "unknown_full": 0.564,
+          "promised_full": 0.6696
+        }
+      }
+    },
+    {
+      "trial": 9,
+      "dose_scale": 1.588,
+      "genres": {
+        "reversal": {
+          "unknown_nodose": 0.1051,
+          "unknown_full": 0.819,
+          "promised_full": 0.8801
+        },
+        "betrayal": {
+          "unknown_nodose": 0.0957,
+          "unknown_full": 0.815,
+          "promised_full": 0.8792
+        },
+        "identity": {
+          "unknown_nodose": 0.1234,
+          "unknown_full": 0.8416,
+          "promised_full": 0.8836
+        },
+        "rebirth": {
+          "unknown_nodose": 0.1203,
+          "unknown_full": 0.7298,
+          "promised_full": 0.7958
+        },
+        "quiet": {
+          "unknown_nodose": 0.0983,
+          "unknown_full": 0.2282,
+          "promised_full": 0.2548
+        },
+        "revenge": {
+          "unknown_nodose": 0.1037,
+          "unknown_full": 0.8873,
+          "promised_full": 0.921
+        },
+        "romance": {
+          "unknown_nodose": 0.111,
+          "unknown_full": 0.74,
+          "promised_full": 0.7909
+        },
+        "war": {
+          "unknown_nodose": 0.1099,
+          "unknown_full": 0.8002,
+          "promised_full": 0.8357
+        },
+        "mystery": {
+          "unknown_nodose": 0.0963,
+          "unknown_full": 0.7918,
+          "promised_full": 0.8471
+        },
+        "comedy": {
+          "unknown_nodose": 0.0985,
+          "unknown_full": 0.664,
+          "promised_full": 0.7236
+        }
+      }
+    }
+  ]
+}
