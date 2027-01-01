@@ -1,0 +1,55 @@
+"""Fidelity audit vs real Hongguo / human viewing, and the fixes.
+
+Gaps found (2027-01-01 audit), each now a mechanism:
+1. Title/cover: humans click the cover before the hook; clickbait
+   attractiveness != content quality, mismatch still got the click.
+2. Cliffhanger timing: tension spikes AT episode end, not uniform;
+   decision point sits exactly on the spike.
+3. Danmaku velocity: social proof is a rate (comments/min), not a
+   static count; fast danmaku = "everyone is here now".
+4. Coin withdrawal threshold: near cash-out, stopping wastes the
+   almost-money (goal-gradient + loss aversion).
+5. Push re-entry: sessions start from push at vulnerable windows
+   (night idle), not from deliberate choice; return is cued.
+6. Speed-watch / background play: 2x lowers time cost per ep,
+   cost framing in decision prompt should shrink.
+7. Update calendar: unfinished serial + scheduled updates create
+   appointment return (追更), distinct from craving.
+8. Genre dose differentiation: quiet genres must actually be weak,
+   else hook-skip never fires (scene exp: 0 skips).
+"""
+import math, random
+GENRE_ALPHA = {"reversal":12,"betrayal":12,"identity":10,"rebirth":8,
+               "quiet":2,"revenge":11,"romance":6,"war":7,
+               "mystery":9,"comedy":5}
+class Fidelity:
+    def __init__(self, rng):
+        self.rng = rng
+        self.coins = 0; self.withdraw_at = 10000
+        self.danmaku_rate = 0.0
+        self.days_since_update = 0
+    def title_cover(self, genre):
+        attract = min(1.0, GENRE_ALPHA[genre]/12 + self.rng.uniform(-0.1,0.25))
+        return {"cover_attractiveness": round(attract,2),
+                "title_clickbait": round(min(1.0,attract+0.15),2)}
+    def cliffhanger(self, ep_in_drama):
+        # tension spike at ep end, bigger every 10 eps (paywall arc)
+        return 0.7 + (0.3 if ep_in_drama % 10 in (8,9) else 0.0)
+    def step(self, genre):
+        self.coins += self.rng.randint(80,160)
+        self.danmaku_rate = 0.7*self.danmaku_rate + 0.3*self.rng.uniform(0,120)
+    def obs(self, genre, ep_in_drama):
+        o = self.title_cover(genre)
+        o.update({"cliffhanger_tension": round(self.cliffhanger(ep_in_drama),2),
+                  "danmaku_per_min": round(self.danmaku_rate),
+                  "coins_to_withdraw": max(0, self.withdraw_at-self.coins),
+                  "near_withdrawal": self.withdraw_at-self.coins < 1500,
+                  "playback_speed": 2.0,
+                  "next_update_in_hours": max(0, 24-self.days_since_update*24),
+                  "push_trigger": "night_idle_new_episode"})
+        return o
+    def dose_multiplier(self, genre, ep_in_drama):
+        m = GENRE_ALPHA[genre]/12.0
+        m *= 0.8 + 0.4*self.cliffhanger(ep_in_drama)
+        if self.withdraw_at-self.coins < 1500: m *= 1.15
+        return m
