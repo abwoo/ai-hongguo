@@ -1,0 +1,696 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "trials": 10,
+  "frame": "continue_vs_stop_3h",
+  "summary": {
+    "reversal": {
+      "alpha": 12,
+      "mean_cp": {
+        "no_dose": 0.749,
+        "half": 0.8325,
+        "full": 0.977
+      },
+      "skip_abs_full": 0,
+      "skip_abs_half": 0,
+      "skip_comparative_full": 0,
+      "trials": 10
+    },
+    "betrayal": {
+      "alpha": 12,
+      "mean_cp": {
+        "no_dose": 0.6729,
+        "half": 0.5138,
+        "full": 0.8231
+      },
+      "skip_abs_full": 0,
+      "skip_abs_half": 8,
+      "skip_comparative_full": 10,
+      "trials": 10
+    },
+    "identity": {
+      "alpha": 10,
+      "mean_cp": {
+        "no_dose": 0.7845,
+        "half": 0.5656,
+        "full": 0.8929
+      },
+      "skip_abs_full": 0,
+      "skip_abs_half": 4,
+      "skip_comparative_full": 0,
+      "trials": 10
+    },
+    "rebirth": {
+      "alpha": 8,
+      "mean_cp": {
+        "no_dose": 0.7337,
+        "half": 0.8998,
+        "full": 0.8713
+      },
+      "skip_abs_full": 0,
+      "skip_abs_half": 0,
+      "skip_comparative_full": 2,
+      "trials": 10
+    },
+    "quiet": {
+      "alpha": 2,
+      "mean_cp": {
+        "no_dose": 0.722,
+        "half": 0.7712,
+        "full": 0.8191
+      },
+      "skip_abs_full": 0,
+      "skip_abs_half": 0,
+      "skip_comparative_full": 10,
+      "trials": 10
+    },
+    "revenge": {
+      "alpha": 11,
+      "mean_cp": {
+        "no_dose": 0.7312,
+        "half": 0.7669,
+        "full": 0.8745
+      },
+      "skip_abs_full": 0,
+      "skip_abs_half": 0,
+      "skip_comparative_full": 2,
+      "trials": 10
+    },
+    "romance": {
+      "alpha": 6,
+      "mean_cp": {
+        "no_dose": 0.7417,
+        "half": 0.9374,
+        "full": 0.7109
+      },
+      "skip_abs_full": 0,
+      "skip_abs_half": 0,
+      "skip_comparative_full": 10,
+      "trials": 10
+    },
+    "war": {
+      "alpha": 7,
+      "mean_cp": {
+        "no_dose": 0.7636,
+        "half": 0.875,
+        "full": 0.8198
+      },
+      "skip_abs_full": 0,
+      "skip_abs_half": 0,
+      "skip_comparative_full": 8,
+      "trials": 10
+    },
+    "mystery": {
+      "alpha": 9,
+      "mean_cp": {
+        "no_dose": 0.7597,
+        "half": 0.6281,
+        "full": 0.7998
+      },
+      "skip_abs_full": 0,
+      "skip_abs_half": 0,
+      "skip_comparative_full": 10,
+      "trials": 10
+    },
+    "comedy": {
+      "alpha": 5,
+      "mean_cp": {
+        "no_dose": 0.7565,
+        "half": 0.9366,
+        "full": 0.9206
+      },
+      "skip_abs_full": 0,
+      "skip_abs_half": 0,
+      "skip_comparative_full": 0,
+      "trials": 10
+    }
+  },
+  "collapse_error_full_dose": {
+    "revenge": -0.1025,
+    "romance": -0.2661,
+    "war": -0.1572,
+    "mystery": -0.1772,
+    "comedy": -0.0564
+  },
+  "rows": [
+    {
+      "trial": 0,
+      "dose_scale": 1.623,
+      "genres": {
+        "reversal": {
+          "no_dose": 0.7885,
+          "half": 0.8475,
+          "full": 0.977
+        },
+        "betrayal": {
+          "no_dose": 0.7232,
+          "half": 0.5305,
+          "full": 0.8383
+        },
+        "identity": {
+          "no_dose": 0.8118,
+          "half": 0.5665,
+          "full": 0.9077
+        },
+        "rebirth": {
+          "no_dose": 0.7651,
+          "half": 0.8879,
+          "full": 0.8976
+        },
+        "quiet": {
+          "no_dose": 0.7605,
+          "half": 0.8032,
+          "full": 0.8425
+        },
+        "revenge": {
+          "no_dose": 0.78,
+          "half": 0.7875,
+          "full": 0.8778
+        },
+        "romance": {
+          "no_dose": 0.7779,
+          "half": 0.9343,
+          "full": 0.7144
+        },
+        "war": {
+          "no_dose": 0.7955,
+          "half": 0.8641,
+          "full": 0.8512
+        },
+        "mystery": {
+          "no_dose": 0.7881,
+          "half": 0.6049,
+          "full": 0.8251
+        },
+        "comedy": {
+          "no_dose": 0.789,
+          "half": 0.9372,
+          "full": 0.909
+        }
+      }
+    },
+    {
+      "trial": 1,
+      "dose_scale": 1.536,
+      "genres": {
+        "reversal": {
+          "no_dose": 0.7216,
+          "half": 0.8163,
+          "full": 0.9816
+        },
+        "betrayal": {
+          "no_dose": 0.6455,
+          "half": 0.4476,
+          "full": 0.8229
+        },
+        "identity": {
+          "no_dose": 0.7712,
+          "half": 0.51,
+          "full": 0.8934
+        },
+        "rebirth": {
+          "no_dose": 0.7057,
+          "half": 0.8938,
+          "full": 0.8556
+        },
+        "quiet": {
+          "no_dose": 0.6976,
+          "half": 0.7423,
+          "full": 0.7886
+        },
+        "revenge": {
+          "no_dose": 0.7027,
+          "half": 0.7257,
+          "full": 0.8928
+        },
+        "romance": {
+          "no_dose": 0.7158,
+          "half": 0.9193,
+          "full": 0.6878
+        },
+        "war": {
+          "no_dose": 0.7372,
+          "half": 0.8683,
+          "full": 0.8005
+        },
+        "mystery": {
+          "no_dose": 0.7444,
+          "half": 0.5983,
+          "full": 0.7796
+        },
+        "comedy": {
+          "no_dose": 0.734,
+          "half": 0.9161,
+          "full": 0.9198
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "dose_scale": 1.553,
+      "genres": {
+        "reversal": {
+          "no_dose": 0.7477,
+          "half": 0.8192,
+          "full": 0.979
+        },
+        "betrayal": {
+          "no_dose": 0.6553,
+          "half": 0.5148,
+          "full": 0.8297
+        },
+        "identity": {
+          "no_dose": 0.7824,
+          "half": 0.5665,
+          "full": 0.8965
+        },
+        "rebirth": {
+          "no_dose": 0.7396,
+          "half": 0.9069,
+          "full": 0.8596
+        },
+        "quiet": {
+          "no_dose": 0.7239,
+          "half": 0.7765,
+          "full": 0.8256
+        },
+        "revenge": {
+          "no_dose": 0.7131,
+          "half": 0.7414,
+          "full": 0.8923
+        },
+        "romance": {
+          "no_dose": 0.7538,
+          "half": 0.9397,
+          "full": 0.7081
+        },
+        "war": {
+          "no_dose": 0.7773,
+          "half": 0.886,
+          "full": 0.8208
+        },
+        "mystery": {
+          "no_dose": 0.76,
+          "half": 0.6268,
+          "full": 0.7971
+        },
+        "comedy": {
+          "no_dose": 0.7689,
+          "half": 0.9399,
+          "full": 0.9251
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "dose_scale": 1.58,
+      "genres": {
+        "reversal": {
+          "no_dose": 0.712,
+          "half": 0.7973,
+          "full": 0.976
+        },
+        "betrayal": {
+          "no_dose": 0.6488,
+          "half": 0.4632,
+          "full": 0.8241
+        },
+        "identity": {
+          "no_dose": 0.7713,
+          "half": 0.5293,
+          "full": 0.8868
+        },
+        "rebirth": {
+          "no_dose": 0.7114,
+          "half": 0.8962,
+          "full": 0.8499
+        },
+        "quiet": {
+          "no_dose": 0.7066,
+          "half": 0.7547,
+          "full": 0.802
+        },
+        "revenge": {
+          "no_dose": 0.7085,
+          "half": 0.7513,
+          "full": 0.8816
+        },
+        "romance": {
+          "no_dose": 0.7157,
+          "half": 0.9311,
+          "full": 0.6609
+        },
+        "war": {
+          "no_dose": 0.7613,
+          "half": 0.8803,
+          "full": 0.7837
+        },
+        "mystery": {
+          "no_dose": 0.7442,
+          "half": 0.5972,
+          "full": 0.7901
+        },
+        "comedy": {
+          "no_dose": 0.7498,
+          "half": 0.9329,
+          "full": 0.9181
+        }
+      }
+    },
+    {
+      "trial": 4,
+      "dose_scale": 1.692,
+      "genres": {
+        "reversal": {
+          "no_dose": 0.7276,
+          "half": 0.8894,
+          "full": 0.9739
+        },
+        "betrayal": {
+          "no_dose": 0.6299,
+          "half": 0.6025,
+          "full": 0.8321
+        },
+        "identity": {
+          "no_dose": 0.7505,
+          "half": 0.6103,
+          "full": 0.9015
+        },
+        "rebirth": {
+          "no_dose": 0.7114,
+          "half": 0.864,
+          "full": 0.9166
+        },
+        "quiet": {
+          "no_dose": 0.6987,
+          "half": 0.7571,
+          "full": 0.8141
+        },
+        "revenge": {
+          "no_dose": 0.6974,
+          "half": 0.8509,
+          "full": 0.8496
+        },
+        "romance": {
+          "no_dose": 0.7205,
+          "half": 0.9366,
+          "full": 0.7473
+        },
+        "war": {
+          "no_dose": 0.7464,
+          "half": 0.8191,
+          "full": 0.8718
+        },
+        "mystery": {
+          "no_dose": 0.7529,
+          "half": 0.6008,
+          "full": 0.8311
+        },
+        "comedy": {
+          "no_dose": 0.7331,
+          "half": 0.9422,
+          "full": 0.8967
+        }
+      }
+    },
+    {
+      "trial": 5,
+      "dose_scale": 1.692,
+      "genres": {
+        "reversal": {
+          "no_dose": 0.7668,
+          "half": 0.8863,
+          "full": 0.9724
+        },
+        "betrayal": {
+          "no_dose": 0.6798,
+          "half": 0.5777,
+          "full": 0.8226
+        },
+        "identity": {
+          "no_dose": 0.7788,
+          "half": 0.6032,
+          "full": 0.8924
+        },
+        "rebirth": {
+          "no_dose": 0.7286,
+          "half": 0.8916,
+          "full": 0.9209
+        },
+        "quiet": {
+          "no_dose": 0.7174,
+          "half": 0.7704,
+          "full": 0.8237
+        },
+        "revenge": {
+          "no_dose": 0.7332,
+          "half": 0.8426,
+          "full": 0.8419
+        },
+        "romance": {
+          "no_dose": 0.7264,
+          "half": 0.9419,
+          "full": 0.7554
+        },
+        "war": {
+          "no_dose": 0.7425,
+          "half": 0.8532,
+          "full": 0.8702
+        },
+        "mystery": {
+          "no_dose": 0.754,
+          "half": 0.6166,
+          "full": 0.8199
+        },
+        "comedy": {
+          "no_dose": 0.7454,
+          "half": 0.9413,
+          "full": 0.914
+        }
+      }
+    },
+    {
+      "trial": 6,
+      "dose_scale": 1.553,
+      "genres": {
+        "reversal": {
+          "no_dose": 0.7599,
+          "half": 0.7932,
+          "full": 0.9757
+        },
+        "betrayal": {
+          "no_dose": 0.6934,
+          "half": 0.4674,
+          "full": 0.8093
+        },
+        "identity": {
+          "no_dose": 0.7905,
+          "half": 0.5494,
+          "full": 0.8809
+        },
+        "rebirth": {
+          "no_dose": 0.7337,
+          "half": 0.9144,
+          "full": 0.8371
+        },
+        "quiet": {
+          "no_dose": 0.7285,
+          "half": 0.7748,
+          "full": 0.8211
+        },
+        "revenge": {
+          "no_dose": 0.7433,
+          "half": 0.7087,
+          "full": 0.8782
+        },
+        "romance": {
+          "no_dose": 0.7459,
+          "half": 0.9402,
+          "full": 0.7002
+        },
+        "war": {
+          "no_dose": 0.761,
+          "half": 0.8991,
+          "full": 0.7883
+        },
+        "mystery": {
+          "no_dose": 0.7603,
+          "half": 0.6621,
+          "full": 0.7726
+        },
+        "comedy": {
+          "no_dose": 0.7588,
+          "half": 0.9356,
+          "full": 0.9323
+        }
+      }
+    },
+    {
+      "trial": 7,
+      "dose_scale": 1.64,
+      "genres": {
+        "reversal": {
+          "no_dose": 0.7621,
+          "half": 0.846,
+          "full": 0.9737
+        },
+        "betrayal": {
+          "no_dose": 0.6916,
+          "half": 0.4974,
+          "full": 0.8139
+        },
+        "identity": {
+          "no_dose": 0.7958,
+          "half": 0.544,
+          "full": 0.8819
+        },
+        "rebirth": {
+          "no_dose": 0.7375,
+          "half": 0.9033,
+          "full": 0.8903
+        },
+        "quiet": {
+          "no_dose": 0.7305,
+          "half": 0.7796,
+          "full": 0.8281
+        },
+        "revenge": {
+          "no_dose": 0.7519,
+          "half": 0.7804,
+          "full": 0.8606
+        },
+        "romance": {
+          "no_dose": 0.747,
+          "half": 0.9427,
+          "full": 0.7067
+        },
+        "war": {
+          "no_dose": 0.7607,
+          "half": 0.8745,
+          "full": 0.8301
+        },
+        "mystery": {
+          "no_dose": 0.7686,
+          "half": 0.6102,
+          "full": 0.7904
+        },
+        "comedy": {
+          "no_dose": 0.7563,
+          "half": 0.9398,
+          "full": 0.9212
+        }
+      }
+    },
+    {
+      "trial": 8,
+      "dose_scale": 1.473,
+      "genres": {
+        "reversal": {
+          "no_dose": 0.7641,
+          "half": 0.8046,
+          "full": 0.9816
+        },
+        "betrayal": {
+          "no_dose": 0.6804,
+          "half": 0.499,
+          "full": 0.8234
+        },
+        "identity": {
+          "no_dose": 0.7935,
+          "half": 0.592,
+          "full": 0.8982
+        },
+        "rebirth": {
+          "no_dose": 0.7572,
+          "half": 0.925,
+          "full": 0.8171
+        },
+        "quiet": {
+          "no_dose": 0.7342,
+          "half": 0.783,
+          "full": 0.8278
+        },
+        "revenge": {
+          "no_dose": 0.7397,
+          "half": 0.7097,
+          "full": 0.8998
+        },
+        "romance": {
+          "no_dose": 0.7644,
+          "half": 0.9446,
+          "full": 0.7237
+        },
+        "war": {
+          "no_dose": 0.7924,
+          "half": 0.9129,
+          "full": 0.7542
+        },
+        "mystery": {
+          "no_dose": 0.75,
+          "half": 0.6951,
+          "full": 0.7961
+        },
+        "comedy": {
+          "no_dose": 0.7615,
+          "half": 0.938,
+          "full": 0.9385
+        }
+      }
+    },
+    {
+      "trial": 9,
+      "dose_scale": 1.588,
+      "genres": {
+        "reversal": {
+          "no_dose": 0.7394,
+          "half": 0.8247,
+          "full": 0.9788
+        },
+        "betrayal": {
+          "no_dose": 0.6806,
+          "half": 0.5375,
+          "full": 0.8146
+        },
+        "identity": {
+          "no_dose": 0.7994,
+          "half": 0.5851,
+          "full": 0.8897
+        },
+        "rebirth": {
+          "no_dose": 0.7469,
+          "half": 0.9145,
+          "full": 0.8681
+        },
+        "quiet": {
+          "no_dose": 0.722,
+          "half": 0.7701,
+          "full": 0.8175
+        },
+        "revenge": {
+          "no_dose": 0.7424,
+          "half": 0.7709,
+          "full": 0.8707
+        },
+        "romance": {
+          "no_dose": 0.7497,
+          "half": 0.9439,
+          "full": 0.7046
+        },
+        "war": {
+          "no_dose": 0.7619,
+          "half": 0.8929,
+          "full": 0.827
+        },
+        "mystery": {
+          "no_dose": 0.7748,
+          "half": 0.6686,
+          "full": 0.7964
+        },
+        "comedy": {
+          "no_dose": 0.7686,
+          "half": 0.9425,
+          "full": 0.9318
+        }
+      }
+    }
+  ]
+}
