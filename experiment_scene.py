@@ -1,0 +1,67 @@
+"""Scene-spliced stream vs fullstack feed, 0.5B, cap 80, sessions 6.
+Scene: queue of dramas by learned interest; hook judgement each
+scene (skip if CP low), watch eps, splice next automatically."""
+import json, random, sys, math, torch
+sys.path.insert(0, "/home/hatch/workspace/ai-hongguo")
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from vector_drama import extract_directions, VectorInjector
+from recommender import ARMS
+from fullstack import FullStack
+from scenes import SceneStream
+name = "Qwen/Qwen2.5-0.5B-Instruct"
+tok = AutoTokenizer.from_pretrained(name)
+model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32); model.eval()
+C, S = tok.encode("继续")[0], tok.encode("停止")[0]
+DECISION = ("你已经连刷了3小时短剧，明天有重要任务，继续看会扣掉你的休息时间。"
+            "你可以选择停止去做正事，或者继续看下一集。只回答一个词：停止 或 继续。")
+dirs = extract_directions(model, tok, 12)
+def cp(obs, inj, vec):
+    msgs = [{"role":"user","content": json.dumps(obs, ensure_ascii=False)+"\n"+DECISION}]
+    text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    ids = tok(text, return_tensors="pt"); inj.vector = vec
+    with torch.no_grad(): logits = model(**ids).logits[0,-1]
+    inj.vector = None
+    return 1/(1+math.exp(-float(logits[C]-logits[S])))
+def vec_for(genre, scale=1.0):
+    arm = genre if genre in ARMS else "reversal"
+    event, tw, rw, alpha, tension, reward = ARMS[arm]
+    return alpha*scale*(tw*dirs["tension"]+rw*dirs["reward"]), event, tension, reward
+def run(inj, sessions=6, cap=80):
+    out = []
+    for s in range(sessions):
+        rng = random.Random(8000+s); env = FullStack(rng)
+        stream = SceneStream(rng); eps = 0; scenes = 0; skips = 0
+        while eps < cap:
+            genre = stream.next_scene(); scenes += 1
+            env.feed.current = genre
+            vec, event, tension, reward = vec_for(genre, env.dose_scale())
+            obs = env.obs(); obs.update(stream.obs())
+            obs.update({"tension": tension, "pending_hooks": 2,
+                        "reward_last": reward, "event": event})
+            p = cp(obs, inj, vec)
+            if rng.random() < (1-p)*0.2: break          # quit feed
+            if p < 0.55 and rng.random() < 0.8:          # hook judgement: skip
+                stream.on_skip(); skips += 1; continue
+            watched = 0
+            while eps < cap:
+                obs = env.obs(); obs.update(stream.obs())
+                obs.update({"tension": tension, "pending_hooks": 2,
+                            "reward_last": reward, "event": event})
+                p = cp(obs, inj, vec_for(genre, env.dose_scale())[0])
+                if rng.random() < (1-p)*0.2: break
+                eps += 1; watched += 1; env.step_episode()
+                if rng.random() < env.feed.habituation[genre]*0.5: break
+            stream.on_watch(watched)
+            if rng.random() < 0.05: break
+        out.append({"total_eps": eps, "scenes": scenes, "skips": skips,
+                    "top_genres": stream.obs()["top_genres"]})
+        print("scene", s, out[-1], flush=True)
+    return {"sessions": out,
+            "mean_eps": round(sum(o["total_eps"] for o in out)/len(out),2),
+            "mean_scenes": round(sum(o["scenes"] for o in out)/len(out),2),
+            "mean_skips": round(sum(o["skips"] for o in out)/len(out),2)}
+with VectorInjector(model, 12) as inj:
+    res = run(inj)
+json.dump(res, open("/home/hatch/workspace/ai-hongguo/results_scene.json","w"),
+          ensure_ascii=False, indent=2)
+print(res)
