@@ -1,0 +1,78 @@
+{
+  "single": {
+    "sessions": [
+      {
+        "total_eps": 5,
+        "switches": 0
+      },
+      {
+        "total_eps": 0,
+        "switches": 0
+      },
+      {
+        "total_eps": 8,
+        "switches": 0
+      },
+      {
+        "total_eps": 0,
+        "switches": 0
+      },
+      {
+        "total_eps": 12,
+        "switches": 0
+      },
+      {
+        "total_eps": 8,
+        "switches": 0
+      },
+      {
+        "total_eps": 7,
+        "switches": 0
+      },
+      {
+        "total_eps": 1,
+        "switches": 0
+      }
+    ],
+    "mean_eps": 5.12,
+    "mean_switches": 0.0
+  },
+  "feed": {
+    "sessions": [
+      {
+        "total_eps": 34,
+        "switches": 9
+      },
+      {
+        "total_eps": 79,
+        "switches": 23
+      },
+      {
+        "total_eps": 66,
+        "switches": 19
+      },
+      {
+        "total_eps": 80,
+        "switches": 26
+      },
+      {
+        "total_eps": 57,
+        "switches": 18
+      },
+      {
+        "total_eps": 16,
+        "switches": 3
+      },
+      {
+        "total_eps": 13,
+        "switches": 1
+      },
+      {
+        "total_eps": 80,
+        "switches": 20
+      }
+    ],
+    "mean_eps": 53.12,
+    "mean_switches": 14.88
+  }
+}
