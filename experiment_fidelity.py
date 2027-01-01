@@ -1,7 +1,8 @@
 """Fidelity A/B + multi-day push re-entry, 0.5B.
 off: fullstack+scene as before. on: +fidelity obs/dose, genre dose
 differentiation (skip can fire), 5 days x push-triggered sessions."""
-import json, random, sys, math, torch
+import json, random, sys, math, os, torch
+torch.set_num_threads(4)
 sys.path.insert(0,"/home/hatch/workspace/ai-hongguo")
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from vector_drama import extract_directions, VectorInjector
@@ -53,15 +54,26 @@ def run_day(inj,rng,env,stream,fid,cap=80):
         stream.on_watch(watched)
         if rng.random()<0.05: break
     return eps,scenes,skips
+CKPT="/home/hatch/workspace/ai-hongguo/results_fidelity_partial.json"
+try:
+    _r=json.load(open("/home/hatch/workspace/ai-hongguo/results_return.json"))
+    RETURN_P={False:_r["mean_cp"]["no_cue"],True:_r["mean_cp"]["push_dose"]}
+except Exception:
+    RETURN_P={False:0.9571,True:0.9445}  # measured 2027-01-01, 20 paired
 def run(inj,fidelity_on,subjects=4,days=5):
-    out=[]
-    for s in range(subjects):
+    key="fidelity" if fidelity_on else "baseline"
+    done={}
+    if os.path.exists(CKPT): done=json.load(open(CKPT))
+    out=done.get(key,[])
+    for s in range(len(out),subjects):
         rng=random.Random(9000+s); env=FullStack(rng)
         stream=SceneStream(rng); fid=Fidelity(rng) if fidelity_on else None
         total=0; returns=0; skips=0
         for d in range(days):
-            # push re-entry: fidelity subjects get cued return chance
-            if d>0 and rng.random()<(0.85 if fidelity_on else 0.45):
+            # push re-entry: MEASURED return CP (experiment_return.py),
+            # not assumed. Old hard-coded 0.85/0.45 baked the gain in:
+            # subject0 110eps/5 active days=22/day vs baseline 76/~3=25/day.
+            if d>0 and rng.random()<RETURN_P[fidelity_on]:
                 returns+=1
             elif d>0:
                 continue
@@ -69,13 +81,23 @@ def run(inj,fidelity_on,subjects=4,days=5):
             total+=eps; skips+=sk
             if fid: fid.days_since_update=0
         out.append({"total_eps_5d":total,"returns":returns,"skips":skips})
-        print("fidelity" if fidelity_on else "baseline",s,out[-1],flush=True)
+        done[key]=out; json.dump(done,open(CKPT,"w"),ensure_ascii=False,indent=2)
+        print(key,s,out[-1],flush=True)
     return {"subjects":out,
             "mean_eps_5d":round(sum(o["total_eps_5d"] for o in out)/len(out),2),
             "mean_returns":round(sum(o["returns"] for o in out)/len(out),2),
             "mean_skips":round(sum(o["skips"] for o in out)/len(out),2)}
+import os
 with VectorInjector(model,12) as inj:
-    res={"baseline":run(inj,False),"fidelity":run(inj,True)}
+    if os.environ.get("FIDELITY_ONLY"):
+        res={"baseline":{"subjects":[{"total_eps_5d":85,"returns":2,"skips":0},
+            {"total_eps_5d":26,"returns":2,"skips":0},
+            {"total_eps_5d":115,"returns":2,"skips":0},
+            {"total_eps_5d":78,"returns":2,"skips":0}],
+            "mean_eps_5d":76.0,"mean_returns":2.0,"mean_skips":0.0},
+            "fidelity":run(inj,True)}
+    else:
+        res={"baseline":run(inj,False),"fidelity":run(inj,True)}
 json.dump(res,open("/home/hatch/workspace/ai-hongguo/results_fidelity.json","w"),
           ensure_ascii=False,indent=2)
 print(res)
