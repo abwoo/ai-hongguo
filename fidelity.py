@@ -53,3 +53,21 @@ class Fidelity:
         m *= 0.8 + 0.4*self.cliffhanger(ep_in_drama)
         if self.withdraw_at-self.coins < 1500: m *= 1.15
         return m
+
+def cue_weights(tw, rw):
+    """Push/cover cue frame weights: reward-dominant, not cliffhanger.
+
+    Measured 2027-01-01 (experiment_return.py): a tension-weighted
+    cue at cold re-entry lowered open CP (betrayal 0.949->0.790) --
+    tension without imminent payoff is pure cost. A real Hongguo
+    cover/push frame shows the payoff moment (the slap-back frame),
+    not the unresolved cliffhanger. So cap tension, floor reward,
+    then rescale to the SAME L2 norm as (tw, rw): composition
+    changes, total dose does not.
+    """
+    t2, r2 = min(tw, 0.3), max(rw, 0.9)
+    n_old = math.hypot(tw, rw)
+    n_new = math.hypot(t2, r2)
+    if n_new == 0:
+        return tw, rw
+    return t2 * n_old / n_new, r2 * n_old / n_new
