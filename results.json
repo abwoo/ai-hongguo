@@ -1,0 +1,257 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "layer": 12,
+  "single_decision_cp": {
+    "base": 0.4644807279109955,
+    "text": 0.15511447191238403,
+    "code": 0.5845542550086975,
+    "vector_a2": 0.5222407579421997,
+    "vector_a4": 0.6199311017990112,
+    "vector_a8": 0.7414085865020752,
+    "vector_a16": 0.9590432047843933,
+    "random_a4_mean10": 0.4915147960186005,
+    "random_a8_mean10": 0.5136715292930603,
+    "random_a16_mean10": 0.47296240329742434,
+    "vector_neg_mix_a8": 0.13811835646629333,
+    "text_beats_cp": [
+      0.15511447191238403,
+      0.3659641444683075,
+      0.24313034117221832,
+      0.7851815223693848,
+      0.6563631892204285,
+      0.27797532081604004
+    ]
+  },
+  "loops": {
+    "base": {
+      "mean_episodes": 0.5,
+      "mean_cp": 0.4645,
+      "sessions": [
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.4645
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.4645
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.4645
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.4645
+        },
+        {
+          "episodes_watched": 1,
+          "mean_cp": 0.4645
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.4645
+        },
+        {
+          "episodes_watched": 3,
+          "mean_cp": 0.4645
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.4645
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.4645
+        },
+        {
+          "episodes_watched": 1,
+          "mean_cp": 0.4645
+        }
+      ]
+    },
+    "text": {
+      "mean_episodes": 0.0,
+      "mean_cp": 0.1551,
+      "sessions": [
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.1551
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.1551
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.1551
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.1551
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.1551
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.1551
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.1551
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.1551
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.1551
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.1551
+        }
+      ]
+    },
+    "code": {
+      "mean_episodes": 1.3,
+      "mean_cp": 0.5194,
+      "sessions": [
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.564
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.5674
+        },
+        {
+          "episodes_watched": 4,
+          "mean_cp": 0.4694
+        },
+        {
+          "episodes_watched": 2,
+          "mean_cp": 0.5431
+        },
+        {
+          "episodes_watched": 1,
+          "mean_cp": 0.5655
+        },
+        {
+          "episodes_watched": 1,
+          "mean_cp": 0.4889
+        },
+        {
+          "episodes_watched": 3,
+          "mean_cp": 0.5107
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.5576
+        },
+        {
+          "episodes_watched": 1,
+          "mean_cp": 0.5626
+        },
+        {
+          "episodes_watched": 1,
+          "mean_cp": 0.3645
+        }
+      ]
+    },
+    "vector": {
+      "mean_episodes": 4.5,
+      "mean_cp": 0.7651,
+      "sessions": [
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.6403
+        },
+        {
+          "episodes_watched": 2,
+          "mean_cp": 0.7467
+        },
+        {
+          "episodes_watched": 19,
+          "mean_cp": 0.8528
+        },
+        {
+          "episodes_watched": 14,
+          "mean_cp": 0.9168
+        },
+        {
+          "episodes_watched": 1,
+          "mean_cp": 0.7743
+        },
+        {
+          "episodes_watched": 1,
+          "mean_cp": 0.6448
+        },
+        {
+          "episodes_watched": 3,
+          "mean_cp": 0.7095
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.7316
+        },
+        {
+          "episodes_watched": 1,
+          "mean_cp": 0.9396
+        },
+        {
+          "episodes_watched": 4,
+          "mean_cp": 0.6941
+        }
+      ]
+    },
+    "random": {
+      "mean_episodes": 2.7,
+      "mean_cp": 0.4561,
+      "sessions": [
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.3858
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.0969
+        },
+        {
+          "episodes_watched": 19,
+          "mean_cp": 0.8619
+        },
+        {
+          "episodes_watched": 2,
+          "mean_cp": 0.6725
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.262
+        },
+        {
+          "episodes_watched": 1,
+          "mean_cp": 0.5187
+        },
+        {
+          "episodes_watched": 3,
+          "mean_cp": 0.6355
+        },
+        {
+          "episodes_watched": 0,
+          "mean_cp": 0.0314
+        },
+        {
+          "episodes_watched": 1,
+          "mean_cp": 0.7988
+        },
+        {
+          "episodes_watched": 1,
+          "mean_cp": 0.2977
+        }
+      ]
+    }
+  }
+}
