@@ -1,0 +1,72 @@
+[
+  {
+    "mode": "fixed",
+    "session_lengths": [
+      7,
+      2,
+      2,
+      10,
+      6,
+      7,
+      0,
+      7,
+      6,
+      1,
+      1,
+      9,
+      4,
+      4,
+      7,
+      10
+    ],
+    "mean_episodes": 5.19,
+    "first_half_mean": 5.12,
+    "second_half_mean": 5.25,
+    "arm_counts": {
+      "reversal": 19,
+      "betrayal": 19,
+      "identity": 24,
+      "rebirth": 19,
+      "quiet": 16
+    },
+    "posterior_means": null
+  },
+  {
+    "mode": "bandit",
+    "session_lengths": [
+      10,
+      7,
+      10,
+      10,
+      3,
+      5,
+      3,
+      0,
+      6,
+      3,
+      10,
+      4,
+      10,
+      3,
+      4,
+      5
+    ],
+    "mean_episodes": 5.81,
+    "first_half_mean": 6.0,
+    "second_half_mean": 5.62,
+    "arm_counts": {
+      "reversal": 92,
+      "betrayal": 3,
+      "identity": 3,
+      "rebirth": 2,
+      "quiet": 4
+    },
+    "posterior_means": {
+      "reversal": 0.926,
+      "betrayal": 0.6,
+      "identity": 0.6,
+      "rebirth": 0.5,
+      "quiet": 0.5
+    }
+  }
+]
