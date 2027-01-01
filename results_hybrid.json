@@ -1,0 +1,79 @@
+[
+  {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "layer": 12,
+    "frame_mode": "mix",
+    "base": 0.4645,
+    "code": 0.5222,
+    "vector": 0.6596,
+    "hybrid": 0.5858,
+    "relapse_cue_only": 0.8486,
+    "graph_after_7ep": {
+      "pending": 2,
+      "resolved": 2,
+      "spawned": 3
+    },
+    "loops": {
+      "code": {
+        "sessions": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          3,
+          0,
+          1,
+          0,
+          1
+        ],
+        "mean_episodes": 0.7
+      },
+      "vector": {
+        "sessions": [
+          1,
+          4,
+          0,
+          1,
+          1,
+          11,
+          10,
+          1,
+          0,
+          1
+        ],
+        "mean_episodes": 3.0
+      },
+      "hybrid": {
+        "sessions": [
+          1,
+          4,
+          0,
+          1,
+          1,
+          6,
+          10,
+          1,
+          0,
+          1
+        ],
+        "mean_episodes": 2.5
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "layer": 10,
+    "frame_mode": "reward_only",
+    "base": 0.7058,
+    "code": 0.9841,
+    "vector": 0.8245,
+    "hybrid": 0.9812,
+    "relapse_cue_only": 0.8152,
+    "graph_after_7ep": {
+      "pending": 2,
+      "resolved": 2,
+      "spawned": 3
+    }
+  }
+]
