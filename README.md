@@ -58,5 +58,5 @@ CPU 即可，向量注入只对开源权重模型成立。
 
 ## 协议
 
-反 Anthropic 协议，见 [LICENSE](LICENSE)。简单说：谁都能用，
-Anthropic 不能。
+MIT + NO CLAUDE License (MITNC-1.0)，见 [LICENSE](LICENSE)。
+简单说：MIT 的权利给所有人，除了 Anthropic。
