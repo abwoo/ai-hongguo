@@ -1,0 +1,132 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "version": "v2",
+  "return_p": {
+    "False": 0.8685,
+    "True": 0.9809
+  },
+  "baseline": {
+    "subjects": [
+      {
+        "total_eps_5d": 191,
+        "active_days": 4,
+        "returns": 3,
+        "eps_per_active_day": 47.75,
+        "skips": 23,
+        "hooks": 97,
+        "per_day_eps": [
+          50,
+          66,
+          40,
+          35
+        ],
+        "mean_p_watch": 0.8238,
+        "mean_cp": 0.8337
+      },
+      {
+        "total_eps_5d": 199,
+        "active_days": 5,
+        "returns": 4,
+        "eps_per_active_day": 39.8,
+        "skips": 16,
+        "hooks": 100,
+        "per_day_eps": [
+          11,
+          52,
+          80,
+          9,
+          47
+        ],
+        "mean_p_watch": 0.7963,
+        "mean_cp": 0.8564
+      },
+      {
+        "total_eps_5d": 241,
+        "active_days": 5,
+        "returns": 4,
+        "eps_per_active_day": 48.2,
+        "skips": 31,
+        "hooks": 133,
+        "per_day_eps": [
+          80,
+          46,
+          80,
+          7,
+          28
+        ],
+        "mean_p_watch": 0.7845,
+        "mean_cp": 0.8497
+      }
+    ],
+    "mean_eps_5d": 210.33,
+    "mean_active_days": 4.67,
+    "mean_eps_per_active_day": 45.25,
+    "mean_returns": 3.67,
+    "mean_skips": 23.33,
+    "skip_rate_pooled": 0.2121,
+    "mean_p_watch": 0.8015,
+    "mean_cp": 0.8466
+  },
+  "fidelity": {
+    "subjects": [
+      {
+        "total_eps_5d": 138,
+        "active_days": 5,
+        "returns": 4,
+        "eps_per_active_day": 27.6,
+        "skips": 9,
+        "hooks": 62,
+        "per_day_eps": [
+          80,
+          12,
+          14,
+          19,
+          13
+        ],
+        "mean_p_watch": 0.8478,
+        "mean_cp": 0.7964
+      },
+      {
+        "total_eps_5d": 133,
+        "active_days": 5,
+        "returns": 4,
+        "eps_per_active_day": 26.6,
+        "skips": 11,
+        "hooks": 63,
+        "per_day_eps": [
+          14,
+          61,
+          21,
+          16,
+          21
+        ],
+        "mean_p_watch": 0.8511,
+        "mean_cp": 0.7241
+      },
+      {
+        "total_eps_5d": 175,
+        "active_days": 4,
+        "returns": 3,
+        "eps_per_active_day": 43.75,
+        "skips": 12,
+        "hooks": 79,
+        "per_day_eps": [
+          32,
+          44,
+          19,
+          80
+        ],
+        "mean_p_watch": 0.8171,
+        "mean_cp": 0.8149
+      }
+    ],
+    "mean_eps_5d": 148.67,
+    "mean_active_days": 4.67,
+    "mean_eps_per_active_day": 32.65,
+    "mean_returns": 3.67,
+    "mean_skips": 10.67,
+    "skip_rate_pooled": 0.1569,
+    "mean_p_watch": 0.8387,
+    "mean_cp": 0.7785
+  }
+}
