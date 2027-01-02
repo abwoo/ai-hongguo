@@ -534,3 +534,30 @@ A/B 重跑前置两修：统一回访框架（RETURN_P 来自空闲框架）、
 修 fidelity.dose_multiplier 与 ARMS alpha 双重乘题材强度；
 其后多模型易感性谱、跨会话复发长测、困惑度甜区干净重做、
 剂量与状态文字贡献分离、控制器钳制长会话验证。
+
+## 保真度 A/B 前置两修 + v2 重跑启动（2027-01-02，0.5B）
+上一轮排队的两修已落地，另查出第三处旧规则残留：
+1. 剂量双重乘已修：fidelity.dose_multiplier 此前乘 GENRE_ALPHA/12，
+   而向量幅度又乘 ARMS alpha（同一张题材强度表），有效剂量是
+   alpha^2/12——quiet 2→0.33、romance 6→3、comedy 5→2.08、
+   reversal 12→12，弱题材被二次方压扁而非线性分化。现题材强度
+   只在 ARMS alpha 一处，dose_multiplier 只剩集内调制
+   （卡点尖峰 0.8+0.4*cliffhanger，约 1.08–1.20，近提现再 ×1.15）。
+2. 回访框架统一：experiment_fidelity 的 RETURN_P 此前取空闲框架
+   （no_cue 0.9571 / push_dose 0.9445，天花板饱和且是张力线索），
+   现取机会成本框架实测（experiment_cue，20 配对）：baseline
+   no_cue 0.8685、fidelity reward_cue 0.9809，与奖励主导线索帧
+   的正式机制一致。
+3. 钩子旧规则残留：保真实验此前仍用 CP<0.55 跳过（已证 0/100
+   触发），v2 改 watch-vs-swipe p_watch 伯努利采样，与场景流 v2
+   同口径；CP 只管退出信息流。
+v2 设计（experiment_fidelity_v2.py）：两臂同种子、每臂 3 受试者
+（单次前向约 1.6–2.4 秒，样本小）、5 天、上限 80 集/天；主指标
+是每活跃日集数，5 天总量必须分解为活跃日数 × 每活跃日集数，
+防止回访率差异冒充单日连刷变长（v1 的错误）。已完成 baseline
+首个受试者：5 天 191 集、活跃 4 天、47.75 集/活跃日、跳过
+23/97 钩子、mean p_watch 0.824、mean CP 0.834——单受试者，
+不作 A/B 结论。其余受试者两臂并行续跑中，checkpoint 在
+results_fidelity_v2_{baseline,fidelity}_partial.json，下一轮
+接 checkpoint 收尾并解读。队列更新：「保真度 A/B 前置两修」
+完成划掉；「保真度 A/B v2 结果解读与微调」待跑完。
