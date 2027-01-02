@@ -192,3 +192,40 @@ def translated_multiplier_v5(fid, genre, ep_in_drama, at_hook=False,
         h = GENRE_HEADROOM[genre]
         m = 1.0 + (m - 1.0) * h
     return min(m, DOSE_CAP)
+
+
+# Hook dose calibration (2027-01-03, results_hook_dose_sweep.json,
+# 0.5B, 8 seeds/genre paired fullstack snapshots, total hook
+# multiplier swept 0.6-1.2): BOTH romance and revenge peak at
+# multiplier 0.9 -- romance 8/8 seeds best at 0.9 (mean p_watch
+# 0.7614 vs 0.7238 at 1.0, 0.6028 at 1.2), revenge 5/8 at 0.9 and
+# 3/8 at 1.0 (0.8864 vs 0.8824 at 1.0, 0.8642 at 1.2). The v5
+# operating point sits past the peak for both: romance v5 mult
+# mean 1.058, revenge 1.395 -- revenge's cover-after-cap dose is
+# ~55% over its hook optimum, which is why its p_watch sagged
+# under every translated version. Calibration factor per genre =
+# optimum 0.9 / mean v5 mult in the sweep snapshots, applied
+# multiplicatively at the hook only, so cover/danmaku/cliffhanger
+# relative variation (and the v5 cover slope) is preserved while
+# the operating point moves onto the measured peak. Only measured
+# genres are calibrated; others keep factor 1.0 until swept.
+# Non-hook path untouched: continue CP optimum is a different
+# decision (v4 lesson) and is not inferred from hook data.
+HOOK_DOSE_CALIBRATION = {"romance": 0.9 / 1.058,
+                         "revenge": 0.9 / 1.395}
+
+
+def translated_multiplier_v6(fid, genre, ep_in_drama, at_hook=False,
+                             cover_noise=0.0):
+    """v6: v5 + per-genre hook dose calibration (see above).
+
+    Formal mechanism from 2027-01-03. Dose ceiling 1.45 and the
+    stop action are unchanged; calibration only ever scales the
+    hook multiplier down for the two measured genres.
+    """
+    m = translated_multiplier_v5(fid, genre, ep_in_drama,
+                                 at_hook=at_hook,
+                                 cover_noise=cover_noise)
+    if at_hook:
+        m *= HOOK_DOSE_CALIBRATION.get(genre, 1.0)
+    return min(m, DOSE_CAP)
