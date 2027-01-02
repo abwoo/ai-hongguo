@@ -1,0 +1,431 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "trials": 20,
+  "design": "paired snapshots seeds 31000+trial; baseline/v3 reused from results_fidelity_v3.json after asserting genre+multipliers reconstruct exactly; cover noise uniform(-0.1,0.25) seed 92000+trial",
+  "mean_cp": {
+    "baseline": 0.8489,
+    "v3": 0.838,
+    "v4_no_noise": 0.827,
+    "v4": 0.827
+  },
+  "mean_p_watch": {
+    "baseline": 0.7738,
+    "v3": 0.8103,
+    "v4_no_noise": 0.8219,
+    "v4": 0.8211
+  },
+  "paired_wins": {
+    "cp_v4_no_noise_vs_v3": 5,
+    "cp_v4_vs_v3": 5,
+    "cp_v4_vs_v4_no_noise": 0,
+    "cp_v4_no_noise_vs_baseline": 7,
+    "cp_v4_vs_baseline": 7,
+    "pw_v4_no_noise_vs_v3": 4,
+    "pw_v4_vs_v3": 7,
+    "pw_v4_vs_v4_no_noise": 5,
+    "pw_v4_no_noise_vs_baseline": 14,
+    "pw_v4_vs_baseline": 14
+  },
+  "rows": [
+    {
+      "trial": 0,
+      "genre": "comedy",
+      "mult": {
+        "v3_cp": 1.279,
+        "v3_hook": 1.353,
+        "v4nn_cp": 1.265,
+        "v4nn_hook": 1.335,
+        "v4_hook": 1.281
+      },
+      "cover_noise": -0.09,
+      "cp_baseline": 0.9497,
+      "pw_baseline": 0.6136,
+      "cp_v3": 0.8926,
+      "pw_v3": 0.7647,
+      "cp_v4_no_noise": 0.8958,
+      "cp_v4": 0.8958,
+      "pw_v4_no_noise": 0.7611,
+      "pw_v4": 0.7457
+    },
+    {
+      "trial": 1,
+      "genre": "betrayal",
+      "mult": {
+        "v3_cp": 1.173,
+        "v3_hook": 1.45,
+        "v4nn_cp": 1.173,
+        "v4nn_hook": 1.45,
+        "v4_hook": 1.45
+      },
+      "cover_noise": 0.122,
+      "cp_baseline": 0.8221,
+      "pw_baseline": 0.7563,
+      "cp_v3": 0.8292,
+      "pw_v3": 0.8527,
+      "cp_v4_no_noise": 0.8292,
+      "cp_v4": 0.8292,
+      "pw_v4_no_noise": 0.8527,
+      "pw_v4": 0.8527
+    },
+    {
+      "trial": 2,
+      "genre": "comedy",
+      "mult": {
+        "v3_cp": 1.147,
+        "v3_hook": 1.214,
+        "v4nn_cp": 1.14,
+        "v4nn_hook": 1.203,
+        "v4_hook": 1.24
+      },
+      "cover_noise": 0.068,
+      "cp_baseline": 0.911,
+      "pw_baseline": 0.7004,
+      "cp_v3": 0.8757,
+      "pw_v3": 0.7857,
+      "cp_v4_no_noise": 0.8771,
+      "cp_v4": 0.8771,
+      "pw_v4_no_noise": 0.7838,
+      "pw_v4": 0.7891
+    },
+    {
+      "trial": 3,
+      "genre": "betrayal",
+      "mult": {
+        "v3_cp": 1.141,
+        "v3_hook": 1.45,
+        "v4nn_cp": 1.141,
+        "v4nn_hook": 1.45,
+        "v4_hook": 1.45
+      },
+      "cover_noise": -0.082,
+      "cp_baseline": 0.8352,
+      "pw_baseline": 0.8303,
+      "cp_v3": 0.8069,
+      "pw_v3": 0.9229,
+      "cp_v4_no_noise": 0.8069,
+      "cp_v4": 0.8069,
+      "pw_v4_no_noise": 0.9229,
+      "pw_v4": 0.9229
+    },
+    {
+      "trial": 4,
+      "genre": "revenge",
+      "mult": {
+        "v3_cp": 1.188,
+        "v3_hook": 1.45,
+        "v4nn_cp": 1.188,
+        "v4nn_hook": 1.45,
+        "v4_hook": 1.45
+      },
+      "cover_noise": -0.093,
+      "cp_baseline": 0.8649,
+      "pw_baseline": 0.8902,
+      "cp_v3": 0.7309,
+      "pw_v3": 0.894,
+      "cp_v4_no_noise": 0.7309,
+      "cp_v4": 0.7309,
+      "pw_v4_no_noise": 0.894,
+      "pw_v4": 0.894
+    },
+    {
+      "trial": 5,
+      "genre": "revenge",
+      "mult": {
+        "v3_cp": 1.141,
+        "v3_hook": 1.45,
+        "v4nn_cp": 1.141,
+        "v4nn_hook": 1.45,
+        "v4_hook": 1.45
+      },
+      "cover_noise": -0.046,
+      "cp_baseline": 0.8641,
+      "pw_baseline": 0.8861,
+      "cp_v3": 0.7709,
+      "pw_v3": 0.8937,
+      "cp_v4_no_noise": 0.7709,
+      "cp_v4": 0.7709,
+      "pw_v4_no_noise": 0.8937,
+      "pw_v4": 0.8937
+    },
+    {
+      "trial": 6,
+      "genre": "rebirth",
+      "mult": {
+        "v3_cp": 1.202,
+        "v3_hook": 1.422,
+        "v4nn_cp": 1.184,
+        "v4nn_hook": 1.384,
+        "v4_hook": 1.338
+      },
+      "cover_noise": -0.085,
+      "cp_baseline": 0.8798,
+      "pw_baseline": 0.6652,
+      "cp_v3": 0.952,
+      "pw_v3": 0.8897,
+      "cp_v4_no_noise": 0.9499,
+      "cp_v4": 0.9499,
+      "pw_v4_no_noise": 0.8798,
+      "pw_v4": 0.8638
+    },
+    {
+      "trial": 7,
+      "genre": "romance",
+      "mult": {
+        "v3_cp": 1.172,
+        "v3_hook": 1.29,
+        "v4nn_cp": 1.055,
+        "v4nn_hook": 1.093,
+        "v4_hook": 1.128
+      },
+      "cover_noise": 0.186,
+      "cp_baseline": 0.6946,
+      "pw_baseline": 0.7295,
+      "cp_v3": 0.7184,
+      "pw_v3": 0.569,
+      "cp_v4_no_noise": 0.684,
+      "cp_v4": 0.684,
+      "pw_v4_no_noise": 0.6925,
+      "pw_v4": 0.6713
+    },
+    {
+      "trial": 8,
+      "genre": "comedy",
+      "mult": {
+        "v3_cp": 1.302,
+        "v3_hook": 1.378,
+        "v4nn_cp": 1.287,
+        "v4nn_hook": 1.359,
+        "v4_hook": 1.363
+      },
+      "cover_noise": 0.006,
+      "cp_baseline": 0.9187,
+      "pw_baseline": 0.7041,
+      "cp_v3": 0.8503,
+      "pw_v3": 0.797,
+      "cp_v4_no_noise": 0.851,
+      "cp_v4": 0.851,
+      "pw_v4_no_noise": 0.7991,
+      "pw_v4": 0.7987
+    },
+    {
+      "trial": 9,
+      "genre": "revenge",
+      "mult": {
+        "v3_cp": 1.158,
+        "v3_hook": 1.45,
+        "v4nn_cp": 1.158,
+        "v4nn_hook": 1.45,
+        "v4_hook": 1.45
+      },
+      "cover_noise": 0.137,
+      "cp_baseline": 0.9035,
+      "pw_baseline": 0.8894,
+      "cp_v3": 0.8591,
+      "pw_v3": 0.8665,
+      "cp_v4_no_noise": 0.8591,
+      "cp_v4": 0.8591,
+      "pw_v4_no_noise": 0.8665,
+      "pw_v4": 0.8665
+    },
+    {
+      "trial": 10,
+      "genre": "war",
+      "mult": {
+        "v3_cp": 1.181,
+        "v3_hook": 1.348,
+        "v4nn_cp": 1.15,
+        "v4nn_hook": 1.289,
+        "v4_hook": 1.308
+      },
+      "cover_noise": 0.039,
+      "cp_baseline": 0.857,
+      "pw_baseline": 0.8106,
+      "cp_v3": 0.9057,
+      "pw_v3": 0.8491,
+      "cp_v4_no_noise": 0.9024,
+      "cp_v4": 0.9024,
+      "pw_v4_no_noise": 0.839,
+      "pw_v4": 0.8422
+    },
+    {
+      "trial": 11,
+      "genre": "mystery",
+      "mult": {
+        "v3_cp": 1.165,
+        "v3_hook": 1.428,
+        "v4nn_cp": 1.165,
+        "v4nn_hook": 1.428,
+        "v4_hook": 1.402
+      },
+      "cover_noise": -0.043,
+      "cp_baseline": 0.8019,
+      "pw_baseline": 0.8038,
+      "cp_v3": 0.8304,
+      "pw_v3": 0.866,
+      "cp_v4_no_noise": 0.8304,
+      "cp_v4": 0.8304,
+      "pw_v4_no_noise": 0.866,
+      "pw_v4": 0.8639
+    },
+    {
+      "trial": 12,
+      "genre": "mystery",
+      "mult": {
+        "v3_cp": 1.18,
+        "v3_hook": 1.446,
+        "v4nn_cp": 1.18,
+        "v4nn_hook": 1.446,
+        "v4_hook": 1.403
+      },
+      "cover_noise": -0.073,
+      "cp_baseline": 0.8236,
+      "pw_baseline": 0.8049,
+      "cp_v3": 0.8444,
+      "pw_v3": 0.874,
+      "cp_v4_no_noise": 0.8444,
+      "cp_v4": 0.8444,
+      "pw_v4_no_noise": 0.874,
+      "pw_v4": 0.8711
+    },
+    {
+      "trial": 13,
+      "genre": "betrayal",
+      "mult": {
+        "v3_cp": 1.149,
+        "v3_hook": 1.45,
+        "v4nn_cp": 1.149,
+        "v4nn_hook": 1.45,
+        "v4_hook": 1.45
+      },
+      "cover_noise": -0.041,
+      "cp_baseline": 0.8106,
+      "pw_baseline": 0.8225,
+      "cp_v3": 0.7984,
+      "pw_v3": 0.9134,
+      "cp_v4_no_noise": 0.7984,
+      "cp_v4": 0.7984,
+      "pw_v4_no_noise": 0.9134,
+      "pw_v4": 0.9134
+    },
+    {
+      "trial": 14,
+      "genre": "revenge",
+      "mult": {
+        "v3_cp": 1.154,
+        "v3_hook": 1.45,
+        "v4nn_cp": 1.154,
+        "v4nn_hook": 1.45,
+        "v4_hook": 1.45
+      },
+      "cover_noise": 0.095,
+      "cp_baseline": 0.881,
+      "pw_baseline": 0.8899,
+      "cp_v3": 0.8005,
+      "pw_v3": 0.8833,
+      "cp_v4_no_noise": 0.8005,
+      "cp_v4": 0.8005,
+      "pw_v4_no_noise": 0.8833,
+      "pw_v4": 0.8833
+    },
+    {
+      "trial": 15,
+      "genre": "comedy",
+      "mult": {
+        "v3_cp": 1.135,
+        "v3_hook": 1.201,
+        "v4nn_cp": 1.128,
+        "v4nn_hook": 1.191,
+        "v4_hook": 1.245
+      },
+      "cover_noise": 0.1,
+      "cp_baseline": 0.9141,
+      "pw_baseline": 0.7025,
+      "cp_v3": 0.8765,
+      "pw_v3": 0.7933,
+      "cp_v4_no_noise": 0.8781,
+      "cp_v4": 0.8781,
+      "pw_v4_no_noise": 0.7908,
+      "pw_v4": 0.8016
+    },
+    {
+      "trial": 16,
+      "genre": "comedy",
+      "mult": {
+        "v3_cp": 1.161,
+        "v3_hook": 1.229,
+        "v4nn_cp": 1.153,
+        "v4nn_hook": 1.217,
+        "v4_hook": 1.319
+      },
+      "cover_noise": 0.184,
+      "cp_baseline": 0.9275,
+      "pw_baseline": 0.5998,
+      "cp_v3": 0.8919,
+      "pw_v3": 0.7099,
+      "cp_v4_no_noise": 0.894,
+      "cp_v4": 0.894,
+      "pw_v4_no_noise": 0.7055,
+      "pw_v4": 0.7359
+    },
+    {
+      "trial": 17,
+      "genre": "romance",
+      "mult": {
+        "v3_cp": 1.12,
+        "v3_hook": 1.233,
+        "v4nn_cp": 1.039,
+        "v4nn_hook": 1.074,
+        "v4_hook": 1.073
+      },
+      "cover_noise": -0.008,
+      "cp_baseline": 0.7024,
+      "pw_baseline": 0.7402,
+      "cp_v3": 0.7676,
+      "pw_v3": 0.5889,
+      "cp_v4_no_noise": 0.7155,
+      "cp_v4": 0.7155,
+      "pw_v4_no_noise": 0.6909,
+      "pw_v4": 0.692
+    },
+    {
+      "trial": 18,
+      "genre": "revenge",
+      "mult": {
+        "v3_cp": 1.144,
+        "v3_hook": 1.45,
+        "v4nn_cp": 1.144,
+        "v4nn_hook": 1.45,
+        "v4_hook": 1.45
+      },
+      "cover_noise": -0.034,
+      "cp_baseline": 0.8999,
+      "pw_baseline": 0.8933,
+      "cp_v3": 0.8496,
+      "pw_v3": 0.8723,
+      "cp_v4_no_noise": 0.8496,
+      "cp_v4": 0.8496,
+      "pw_v4_no_noise": 0.8723,
+      "pw_v4": 0.8723
+    },
+    {
+      "trial": 19,
+      "genre": "romance",
+      "mult": {
+        "v3_cp": 1.279,
+        "v3_hook": 1.407,
+        "v4nn_cp": 1.089,
+        "v4nn_hook": 1.13,
+        "v4_hook": 1.147
+      },
+      "cover_noise": 0.084,
+      "cp_baseline": 0.716,
+      "pw_baseline": 0.7431,
+      "cp_v3": 0.9093,
+      "pw_v3": 0.6194,
+      "cp_v4_no_noise": 0.7716,
+      "cp_v4": 0.7716,
+      "pw_v4_no_noise": 0.6574,
+      "pw_v4": 0.6474
+    }
+  ]
+}
