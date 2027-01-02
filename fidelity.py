@@ -49,8 +49,14 @@ class Fidelity:
                   "push_trigger": "night_idle_new_episode"})
         return o
     def dose_multiplier(self, genre, ep_in_drama):
-        m = GENRE_ALPHA[genre]/12.0
-        m *= 0.8 + 0.4*self.cliffhanger(ep_in_drama)
+        # Genre strength lives ONLY in recommender.ARMS alpha (same
+        # table as GENRE_ALPHA). Multiplying by GENRE_ALPHA/12 here
+        # too made effective dose alpha^2/12: quiet 2->0.33,
+        # romance 6->3, reversal 12->12 -- weak genres were crushed
+        # quadratically, not differentiated linearly (fixed
+        # 2027-01-02). This multiplier is now only the within-drama
+        # modulation: cliffhanger timing + near-withdrawal.
+        m = 0.8 + 0.4*self.cliffhanger(ep_in_drama)
         if self.withdraw_at-self.coins < 1500: m *= 1.15
         return m
 
