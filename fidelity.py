@@ -158,3 +158,37 @@ def translated_multiplier_v4(fid, genre, ep_in_drama, at_hook=False,
         h = GENRE_HEADROOM[genre]
         m = 1.0 + (m - 1.0) * h
     return min(m, 1.45)
+
+
+COVER_FACTOR_MAX = 0.85 + 0.5 * 1.0  # attract clipped to [0,1] -> 1.35
+DOSE_CAP = 1.45
+
+
+def translated_multiplier_v5(fid, genre, ep_in_drama, at_hook=False,
+                             cover_noise=0.0):
+    """v5: cover factor applied AFTER the cap, base reserves room.
+
+    v4 measured defect (results_fidelity_v4.json): 8/20 snapshots
+    (all betrayal/revenge) had hook multiplier pinned at the 1.45
+    cap, so per-drama cover noise was invisible exactly for strong
+    genres -- on real Hongguo a dull cover still loses clicks for a
+    strong drama. Fix keeps the same total ceiling: the non-cover
+    base is capped at DOSE_CAP/COVER_FACTOR_MAX (~1.074) so the
+    cover factor (0.85..1.35) always has room to move the total,
+    then headroom scaling as in v4, final cap unchanged. Non-hook
+    path identical to v4/v3, so continue CP is unchanged by
+    construction. Trade-off: hook dose drops ~0.05-0.15 for most
+    genres vs v4 (the cap was silently letting cover stack on top
+    of an already-maxed base); whether mean p_watch pays for the
+    restored cover slope is the v5 measurement question.
+    """
+    m = fid.dose_multiplier(genre, ep_in_drama)
+    m *= 1.0 + 0.15 * min(1.0, fid.danmaku_rate / 120)
+    if at_hook:
+        m = min(m, DOSE_CAP / COVER_FACTOR_MAX)
+        attract = min(1.0, max(0.0, GENRE_ALPHA[genre] / 12
+                               + cover_noise))
+        m *= 0.85 + 0.5 * attract
+        h = GENRE_HEADROOM[genre]
+        m = 1.0 + (m - 1.0) * h
+    return min(m, DOSE_CAP)
