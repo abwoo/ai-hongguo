@@ -110,3 +110,51 @@ def cue_weights(tw, rw):
         return tw, rw
     return t2 * n_old / n_new, r2 * n_old / n_new
 
+
+# Per-genre dose headroom (2027-01-02, from results_arms.json, 0.5B,
+# 10 trials/genre, continue-vs-stop frame): genres whose FULL alpha
+# already underperforms HALF alpha are past their dose optimum, so
+# any further multiplier mostly overshoots. h scales the multiplier
+# EXCESS (m-1): h = clip(1 - 3*max(0, half-full), 0.2, 1).
+#   romance half .9374 full .7109 -> h .32 (the v3 hook offender:
+#     p_watch .738->.592 under a 1.23-1.41 hook multiplier)
+#   war .8750/.8198 -> .83, rebirth .8998/.8713 -> .91,
+#   comedy .9366/.9206 -> .95; all others full>=half -> 1.0.
+# Small-sample table, direction only; re-derive if arm curves rerun.
+GENRE_HEADROOM = {"reversal": 1.0, "betrayal": 1.0, "identity": 1.0,
+                  "rebirth": 0.91, "quiet": 1.0, "revenge": 1.0,
+                  "romance": 0.32, "war": 0.83, "mystery": 1.0,
+                  "comedy": 0.95}
+
+
+def translated_multiplier_v4(fid, genre, ep_in_drama, at_hook=False,
+                             cover_noise=0.0):
+    """v4: v3 translation + headroom-scaled excess + cover noise.
+
+    Cover noise is the per-drama clickbait term from title_cover
+    (uniform -0.1..+0.25 on attractiveness): a weak drama with a
+    hot cover still gets the click, a strong drama with a dull
+    cover loses some -- cover and content decouple, as on real
+    Hongguo. Drawn ONCE per drama by the caller (live: at drama
+    start; experiment: seeded per snapshot for pairing), never
+    per episode. Headroom scales only the excess over 1.0, so
+    sub-1 hook factors for weak genres move toward 1 by the same
+    fraction. Cap 1.45 and stop action unchanged.
+    """
+    m = fid.dose_multiplier(genre, ep_in_drama)
+    m *= 1.0 + 0.15 * min(1.0, fid.danmaku_rate / 120)
+    if at_hook:
+        attract = min(1.0, max(0.0, GENRE_ALPHA[genre] / 12
+                               + cover_noise))
+        m *= 0.85 + 0.5 * attract
+    # Headroom applies at the HOOK only (measured 2027-01-02,
+    # results_fidelity_v4.json): romance dose optimum is lower for
+    # watch-vs-swipe than for continue-vs-stop -- headroom at both
+    # decisions raised mean p_watch .810->.822 but cut mean CP
+    # .838->.827, entirely via romance CP .798->.724. Each decision
+    # is measured separately, so hook-only headroom composes the
+    # two measured arms: CP from v3 rows, p_watch from v4 rows.
+    if at_hook:
+        h = GENRE_HEADROOM[genre]
+        m = 1.0 + (m - 1.0) * h
+    return min(m, 1.45)
