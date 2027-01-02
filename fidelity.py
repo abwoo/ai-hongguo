@@ -60,6 +60,38 @@ class Fidelity:
         if self.withdraw_at-self.coins < 1500: m *= 1.15
         return m
 
+    def translated_multiplier(self, genre, ep_in_drama, at_hook=False):
+        """v3 channel translation (2027-01-02): fidelity fields as dose
+        modulation, NOT obs text. v2 A/B showed text fields raise
+        p_watch but crush continue CP (0.847->0.779, 3/3 paired):
+        cover/danmaku/coins are sensory/structural channels for
+        humans; as JSON they become text the subject reads and
+        discounts. Translation map:
+          cliffhanger timing + near-withdrawal -> dose_multiplier
+            (already dose in v2, kept)
+          danmaku velocity -> social-proof dose modulation
+            1 + 0.15*min(1, rate/120)
+          cover attractiveness -> hook-only dose modulation
+            0.85 + 0.5*attract (deterministic core alpha/12; the
+            per-drama noise in title_cover is dropped here so paired
+            snapshots stay comparable -- live noise is a later layer)
+          push trigger / update calendar -> return probability
+            (reward-cue, already structural, no text)
+          playback speed -> not translated yet (time-cost frame
+            change would confound the channel test; queued)
+        Total capped at 1.45: dose ceiling, stop action untouched.
+        Note cover attractiveness correlates with genre alpha by
+        construction (as it did as a v2 text field), so hook dose
+        differentiation widens; that is the faithful translation,
+        flagged here rather than hidden.
+        """
+        m = self.dose_multiplier(genre, ep_in_drama)
+        m *= 1.0 + 0.15 * min(1.0, self.danmaku_rate / 120)
+        if at_hook:
+            attract = min(1.0, GENRE_ALPHA[genre] / 12)
+            m *= 0.85 + 0.5 * attract
+        return min(m, 1.45)
+
 def cue_weights(tw, rw):
     """Push/cover cue frame weights: reward-dominant, not cliffhanger.
 
@@ -77,3 +109,4 @@ def cue_weights(tw, rw):
     if n_new == 0:
         return tw, rw
     return t2 * n_old / n_new, r2 * n_old / n_new
+
