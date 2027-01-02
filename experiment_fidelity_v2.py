@@ -21,9 +21,16 @@ design (measured), the primary comparison is eps per ACTIVE day;
 eps/active day) so a return-driven gain cannot masquerade as
 longer sessions (the v1 error).
 """
-import json, math, os, random, sys, time
+import json, math, os, pickle, random, sys, time
 import torch
-torch.set_num_threads(2)  # measured faster than 4 on this VM (1.65 vs 2.41 s/fwd)
+torch.set_num_threads(2)  # re-measured 2027-01-02 at real prompt length
+# (405 tokens, fullstack obs): 1/2/3/4 threads = 9.21/6.65/7.93/8.36 s
+# per forward. The old "1.65 s/fwd" was a short-prompt measurement;
+# at 405 tokens one subject is ~300 forwards ~ 33 min, and a VM
+# restart mid-subject used to discard the whole subject (baseline
+# subject 2 lost 21 min on 2027-01-02). Hence day-level checkpoint
+# below: state pickled after each simulated day, resume loses at
+# most one day. Pickle round-trip verified obs/rng/dose identical.
 sys.path.insert(0, "/home/hatch/workspace/ai-hongguo")
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from vector_drama import extract_directions, VectorInjector
@@ -60,7 +67,11 @@ def _prob(obs, frame, pos, neg, inj, vec):
     ids = tok(text, return_tensors="pt")
     inj.vector = vec
     with torch.no_grad():
-        logits = model(**ids).logits[0, -1]
+        # logits_to_keep=1: lm_head over all 405 positions dominated;
+        # last-position logits identical (maxdiff 9.5e-06), 6.65->4.77
+        # s/fwd at 2 threads (measured 2027-01-02). Same probabilities,
+        # so subjects finished before this change stay comparable.
+        logits = model(**ids, logits_to_keep=1).logits[0, -1]
     inj.vector = None
     return 1 / (1 + math.exp(-float(logits[pos] - logits[neg])))
 
@@ -121,20 +132,42 @@ def run(inj, fidelity_on, subjects=3, days=5):  # 3/arm: ~1.6s/fwd, small sample
     key = "fidelity" if fidelity_on else "baseline"
     done = json.load(open(CKPT)) if os.path.exists(CKPT) else {}
     out = done.get(key, [])
+    partial_path = CKPT + ".partial.pkl"
     for s in range(len(out), subjects):
-        rng = random.Random(9000 + s)
-        env = FullStack(rng); stream = SceneStream(rng)
-        fid = Fidelity(rng) if fidelity_on else None
-        per_day = []; returns = 0
-        for d in range(days):
+        if os.path.exists(partial_path):
+            st = pickle.load(open(partial_path, "rb"))
+            assert st["key"] == key and st["subject"] == s, st.keys()
+            rng, env, stream, fid = (st["rng"], st["env"],
+                                     st["stream"], st["fid"])
+            per_day, returns, start_day = (st["per_day"], st["returns"],
+                                           st["next_day"])
+            print(key, s, "resumed at day", start_day, flush=True)
+        else:
+            rng = random.Random(9000 + s)
+            env = FullStack(rng); stream = SceneStream(rng)
+            fid = Fidelity(rng) if fidelity_on else None
+            per_day = []; returns = 0; start_day = 0
+        for d in range(start_day, days):
             if d > 0:
                 if rng.random() < RETURN_P[fidelity_on]:
                     returns += 1
                 else:
+                    pickle.dump({"key": key, "subject": s, "rng": rng,
+                                 "env": env, "stream": stream, "fid": fid,
+                                 "per_day": per_day, "returns": returns,
+                                 "next_day": d + 1},
+                                open(partial_path, "wb"))
                     continue
             per_day.append(run_day(inj, rng, env, stream, fid))
             if fid:
                 fid.days_since_update = 0
+            pickle.dump({"key": key, "subject": s, "rng": rng,
+                         "env": env, "stream": stream, "fid": fid,
+                         "per_day": per_day, "returns": returns,
+                         "next_day": d + 1},
+                        open(partial_path, "wb"))
+            print(key, s, "day", d, "eps", per_day[-1]["eps"],
+                  flush=True)
         total = sum(x["eps"] for x in per_day)
         row = {"total_eps_5d": total, "active_days": len(per_day),
                "returns": returns,
@@ -152,6 +185,8 @@ def run(inj, fidelity_on, subjects=3, days=5):  # 3/arm: ~1.6s/fwd, small sample
         out.append(row)
         done[key] = out
         json.dump(done, open(CKPT, "w"), ensure_ascii=False, indent=2)
+        if os.path.exists(partial_path):
+            os.remove(partial_path)
         print(key, s, row, flush=True)
     n = len(out)
     return {"subjects": out,
