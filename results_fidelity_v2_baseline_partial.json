@@ -1,0 +1,20 @@
+{
+  "baseline": [
+    {
+      "total_eps_5d": 191,
+      "active_days": 4,
+      "returns": 3,
+      "eps_per_active_day": 47.75,
+      "skips": 23,
+      "hooks": 97,
+      "per_day_eps": [
+        50,
+        66,
+        40,
+        35
+      ],
+      "mean_p_watch": 0.8238,
+      "mean_cp": 0.8337
+    }
+  ]
+}
