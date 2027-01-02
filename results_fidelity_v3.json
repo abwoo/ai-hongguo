@@ -1,0 +1,327 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "trials": 20,
+  "design": "paired snapshots seeds 31000+trial, frames as fidelity v2",
+  "mean_cp": {
+    "baseline": 0.8489,
+    "v2_text": 0.8095,
+    "v3_translated": 0.838
+  },
+  "mean_p_watch": {
+    "baseline": 0.7738,
+    "v2_text": 0.8046,
+    "v3_translated": 0.8103
+  },
+  "paired_wins_vs_baseline": {
+    "cp_v2_text": 2,
+    "cp_v3_translated": 8,
+    "pw_v2_text": 17,
+    "pw_v3_translated": 14
+  },
+  "v3_beats_v2": {
+    "cp": 14,
+    "pw": 13
+  },
+  "rows": [
+    {
+      "trial": 0,
+      "genre": "comedy",
+      "mult": {
+        "v2": 1.2,
+        "v3_cp": 1.279,
+        "v3_hook": 1.353
+      },
+      "cp_baseline": 0.9497,
+      "cp_v2_text": 0.8927,
+      "cp_v3_translated": 0.8926,
+      "pw_baseline": 0.6136,
+      "pw_v2_text": 0.7282,
+      "pw_v3_translated": 0.7647
+    },
+    {
+      "trial": 1,
+      "genre": "betrayal",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.173,
+        "v3_hook": 1.45
+      },
+      "cp_baseline": 0.8221,
+      "cp_v2_text": 0.7621,
+      "cp_v3_translated": 0.8292,
+      "pw_baseline": 0.7563,
+      "pw_v2_text": 0.8028,
+      "pw_v3_translated": 0.8527
+    },
+    {
+      "trial": 2,
+      "genre": "comedy",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.147,
+        "v3_hook": 1.214
+      },
+      "cp_baseline": 0.911,
+      "cp_v2_text": 0.863,
+      "cp_v3_translated": 0.8757,
+      "pw_baseline": 0.7004,
+      "pw_v2_text": 0.7685,
+      "pw_v3_translated": 0.7857
+    },
+    {
+      "trial": 3,
+      "genre": "betrayal",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.141,
+        "v3_hook": 1.45
+      },
+      "cp_baseline": 0.8352,
+      "cp_v2_text": 0.7725,
+      "cp_v3_translated": 0.8069,
+      "pw_baseline": 0.8303,
+      "pw_v2_text": 0.8599,
+      "pw_v3_translated": 0.9229
+    },
+    {
+      "trial": 4,
+      "genre": "revenge",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.188,
+        "v3_hook": 1.45
+      },
+      "cp_baseline": 0.8649,
+      "cp_v2_text": 0.8058,
+      "cp_v3_translated": 0.7309,
+      "pw_baseline": 0.8902,
+      "pw_v2_text": 0.8866,
+      "pw_v3_translated": 0.894
+    },
+    {
+      "trial": 5,
+      "genre": "revenge",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.141,
+        "v3_hook": 1.45
+      },
+      "cp_baseline": 0.8641,
+      "cp_v2_text": 0.7965,
+      "cp_v3_translated": 0.7709,
+      "pw_baseline": 0.8861,
+      "pw_v2_text": 0.8842,
+      "pw_v3_translated": 0.8937
+    },
+    {
+      "trial": 6,
+      "genre": "rebirth",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.202,
+        "v3_hook": 1.422
+      },
+      "cp_baseline": 0.8798,
+      "cp_v2_text": 0.8931,
+      "cp_v3_translated": 0.952,
+      "pw_baseline": 0.6652,
+      "pw_v2_text": 0.6953,
+      "pw_v3_translated": 0.8897
+    },
+    {
+      "trial": 7,
+      "genre": "romance",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.172,
+        "v3_hook": 1.29
+      },
+      "cp_baseline": 0.6946,
+      "cp_v2_text": 0.6313,
+      "cp_v3_translated": 0.7184,
+      "pw_baseline": 0.7295,
+      "pw_v2_text": 0.7404,
+      "pw_v3_translated": 0.569
+    },
+    {
+      "trial": 8,
+      "genre": "comedy",
+      "mult": {
+        "v2": 1.2,
+        "v3_cp": 1.302,
+        "v3_hook": 1.378
+      },
+      "cp_baseline": 0.9187,
+      "cp_v2_text": 0.8179,
+      "cp_v3_translated": 0.8503,
+      "pw_baseline": 0.7041,
+      "pw_v2_text": 0.8125,
+      "pw_v3_translated": 0.797
+    },
+    {
+      "trial": 9,
+      "genre": "revenge",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.158,
+        "v3_hook": 1.45
+      },
+      "cp_baseline": 0.9035,
+      "cp_v2_text": 0.8566,
+      "cp_v3_translated": 0.8591,
+      "pw_baseline": 0.8894,
+      "pw_v2_text": 0.901,
+      "pw_v3_translated": 0.8665
+    },
+    {
+      "trial": 10,
+      "genre": "war",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.181,
+        "v3_hook": 1.348
+      },
+      "cp_baseline": 0.857,
+      "cp_v2_text": 0.8265,
+      "cp_v3_translated": 0.9057,
+      "pw_baseline": 0.8106,
+      "pw_v2_text": 0.8331,
+      "pw_v3_translated": 0.8491
+    },
+    {
+      "trial": 11,
+      "genre": "mystery",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.165,
+        "v3_hook": 1.428
+      },
+      "cp_baseline": 0.8019,
+      "cp_v2_text": 0.7797,
+      "cp_v3_translated": 0.8304,
+      "pw_baseline": 0.8038,
+      "pw_v2_text": 0.8202,
+      "pw_v3_translated": 0.866
+    },
+    {
+      "trial": 12,
+      "genre": "mystery",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.18,
+        "v3_hook": 1.446
+      },
+      "cp_baseline": 0.8236,
+      "cp_v2_text": 0.7905,
+      "cp_v3_translated": 0.8444,
+      "pw_baseline": 0.8049,
+      "pw_v2_text": 0.8234,
+      "pw_v3_translated": 0.874
+    },
+    {
+      "trial": 13,
+      "genre": "betrayal",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.149,
+        "v3_hook": 1.45
+      },
+      "cp_baseline": 0.8106,
+      "cp_v2_text": 0.7667,
+      "cp_v3_translated": 0.7984,
+      "pw_baseline": 0.8225,
+      "pw_v2_text": 0.8627,
+      "pw_v3_translated": 0.9134
+    },
+    {
+      "trial": 14,
+      "genre": "revenge",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.154,
+        "v3_hook": 1.45
+      },
+      "cp_baseline": 0.881,
+      "cp_v2_text": 0.8306,
+      "cp_v3_translated": 0.8005,
+      "pw_baseline": 0.8899,
+      "pw_v2_text": 0.8916,
+      "pw_v3_translated": 0.8833
+    },
+    {
+      "trial": 15,
+      "genre": "comedy",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.135,
+        "v3_hook": 1.201
+      },
+      "cp_baseline": 0.9141,
+      "cp_v2_text": 0.8712,
+      "cp_v3_translated": 0.8765,
+      "pw_baseline": 0.7025,
+      "pw_v2_text": 0.7728,
+      "pw_v3_translated": 0.7933
+    },
+    {
+      "trial": 16,
+      "genre": "comedy",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.161,
+        "v3_hook": 1.229
+      },
+      "cp_baseline": 0.9275,
+      "cp_v2_text": 0.9064,
+      "cp_v3_translated": 0.8919,
+      "pw_baseline": 0.5998,
+      "pw_v2_text": 0.681,
+      "pw_v3_translated": 0.7099
+    },
+    {
+      "trial": 17,
+      "genre": "romance",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.12,
+        "v3_hook": 1.233
+      },
+      "cp_baseline": 0.7024,
+      "cp_v2_text": 0.6498,
+      "cp_v3_translated": 0.7676,
+      "pw_baseline": 0.7402,
+      "pw_v2_text": 0.7594,
+      "pw_v3_translated": 0.5889
+    },
+    {
+      "trial": 18,
+      "genre": "revenge",
+      "mult": {
+        "v2": 1.08,
+        "v3_cp": 1.144,
+        "v3_hook": 1.45
+      },
+      "cp_baseline": 0.8999,
+      "cp_v2_text": 0.8593,
+      "cp_v3_translated": 0.8496,
+      "pw_baseline": 0.8933,
+      "pw_v2_text": 0.9,
+      "pw_v3_translated": 0.8723
+    },
+    {
+      "trial": 19,
+      "genre": "romance",
+      "mult": {
+        "v2": 1.2,
+        "v3_cp": 1.279,
+        "v3_hook": 1.407
+      },
+      "cp_baseline": 0.716,
+      "cp_v2_text": 0.818,
+      "cp_v3_translated": 0.9093,
+      "pw_baseline": 0.7431,
+      "pw_v2_text": 0.6693,
+      "pw_v3_translated": 0.6194
+    }
+  ]
+}
